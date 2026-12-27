@@ -44,6 +44,7 @@
 .section-head-center .body-lg { margin-inline: auto; }
 .hero-actions-center { justify-content: center; }
 
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .demo-flag,
 .slot-label {
   display: inline-block;
@@ -59,8 +60,10 @@
 .demo-flag-row { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-bottom: var(--space-4); }
 
 .hero-visual { position: relative; margin-top: var(--space-16); max-width: 1240px; }
+/* home-skip:end */
 .hero-demo { display: grid; gap: var(--space-8); }
 
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .demo-compose {
   display: grid;
   gap: var(--space-4);
@@ -115,6 +118,7 @@
   cursor: not-allowed;
   box-shadow: none;
 }
+/* home-skip:end */
 
 /* How it works: the machines designs (Muster, Battalion Map, One Thunder,
    Call to Arms) rotate by the time rule in data/machines.json; the head
@@ -122,6 +126,7 @@
    the [data-machines-only] CSS there shows only it. Panels are black like
    the cast scenes, so the art blends in. See docs/machines-variants.md. */
 html[data-machines="battalion-map"] #how .section-head { margin-inline: auto; text-align: center; }
+html[data-machines="battalion-map"] #how .section-head > .label,
 html[data-machines="battalion-map"] #how .section-head .body-lg { margin-inline: auto; }
 .machines-card {
   border-radius: 14px;
@@ -750,6 +755,7 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
   font: 400 13px/18px var(--font-sans);
   text-align: left;
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .app-bar {
   height: 34px;
   display: flex;
@@ -793,6 +799,7 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 .app-acct { display: flex; align-items: center; gap: 9px; padding: 8px 4px 0; }
 .app-acct b { display: block; font-size: 13px; }
 .app-acct small { color: var(--app-muted, #9AA8A4); font-size: 13px; }
+/* home-skip:end */
 .app .avatar {
   width: 30px; height: 30px; border-radius: 50%;
   display: inline-grid; place-items: center;
@@ -810,6 +817,7 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
   color: var(--app-ink, #E9EFED);
   border-radius: 5px; padding: 2px 7px;
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .app-list { border-right: 1px solid var(--app-line, #26302D); padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
 .app-listhead { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
 .app-listhead b { font: 700 17px var(--font-display); }
@@ -834,6 +842,7 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 .arow .arow-time { grid-area: time; font: 400 13px var(--font-mono); color: var(--app-muted, #9AA8A4); }
 .arow-sub { grid-area: sub; color: var(--app-muted, #9AA8A4); font-size: 13px; }
 .arow .pill { grid-area: pill; justify-self: end; }
+/* home-skip:end */
 .hero-demo .tag {
   font: 500 13px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
   color: var(--app-muted, #9AA8A4); background: var(--app-control, #22302C);
@@ -852,6 +861,7 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 .hero-demo .pill.is-pending .pill-dot { animation: pill-blink 0.9s infinite; }
 .hero-demo .pill.is-queued { color: var(--app-muted, #9AA8A4); background: transparent; border-color: var(--app-line, #26302D); }
 @keyframes pill-blink { 50% { opacity: .25; } }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .app-detail { padding: 14px 22px 22px; min-width: 0; }
 .app-crumbs { display: flex; justify-content: space-between; color: var(--app-muted, #9AA8A4); font-size: 13px; margin-bottom: 14px; }
 .app-kind { display: flex; gap: 8px; margin: 0 0 8px; }
@@ -900,13 +910,13 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 /* Platforms treatments */
 .plat-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
   margin-bottom: var(--space-8);
 }
 .plat-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* home-skip:end */
 .plat-tab,
 .plat-action {
   display: inline-flex;
@@ -1006,6 +1016,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   justify-content: center;
   padding-block: var(--space-12);
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .constellation-count { text-align: center; z-index: 1; }
 .constellation-num {
   display: block;
@@ -1018,6 +1029,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .constellation-label { display: block; font: 500 14px var(--font-sans); color: var(--ink-muted); margin: var(--space-2) 0; }
 .constellation-ctl { z-index: 1; margin-top: var(--space-4); }
+/* home-skip:end */
 /* Action chips: one per activity, colored by its action group from the
    registry (home/platform-deck.html). Brand tokens only: broadcast is
    teal, rally is yellow, ranks is charcoal, recon is the teal tint. The
@@ -1056,6 +1068,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .plat-deck-stage {
   position: relative;
+  container-type: inline-size;
   overflow-x: clip;
   touch-action: pan-y;
   -webkit-user-select: none;
@@ -1069,7 +1082,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   justify-self: center;
   width: var(--deck-card-w);
   z-index: calc(10 - var(--a));
-  transform: translateX(calc(var(--o) * var(--deck-step) + var(--deck-drag, 0px))) scale(calc(1 - var(--a) * 0.12));
+  transform: translateX(calc(var(--x, calc(var(--o) * var(--deck-step))) + var(--deck-drag, 0px))) scale(calc(1 - var(--a) * 0.12));
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
   cursor: pointer;
 }
@@ -1092,6 +1105,17 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .plat-deck-card:where(:not([data-o="0"]):not([data-o="-1"]):not([data-o="1"]):not([data-o="-2"]):not([data-o="2"]))[data-o^="-"] { --o: -3; }
 .plat-deck.is-dragging .plat-deck-card { transition: none; }
+/* From 820px up, the cards two steps out stop at the stage's edge, so their
+   logos are not cut off when the stage is narrower than the fan. 50cqw is
+   half the stage's width (the stage is the container) and 38% half the
+   card's width once scaled to 0.76; the card keeps 4px from the edge. Their
+   logos move to the outer edge too, as the neighbors' do. */
+@media (min-width: 820px) {
+  .plat-deck-card[data-o="2"] { --x: min(calc(2 * var(--deck-step)), calc(50cqw - 38% - 4px)); }
+  .plat-deck-card[data-o="-2"] { --x: max(calc(-2 * var(--deck-step)), calc(38% + 4px - 50cqw)); }
+  .plat-deck-card[data-o="2"] .plat-deck-head .logo-tile { transform: translateX(calc(100cqw + var(--deck-pad) - 4px - 100%)); }
+  .plat-deck-card[data-o="-2"] .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
+}
 /* Side cards keep an opaque face and their logo; only the detail fades,
    so the reader sees where to go next without reading two lists at once. */
 .plat-deck-card:not([data-o="0"]) .plat-deck-via,
@@ -1102,6 +1126,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   gap: var(--space-4);
   height: 100%;
   box-sizing: border-box;
+  overflow: clip;
   padding: var(--deck-pad);
   text-align: left;
   background: var(--surface-raised);
@@ -1115,7 +1140,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
    card. 100cqw is the face's content width, 100% the logo tile's own, and
    the tile keeps 4px from the card's edge.
    The tile sits above the card's faded text, which it can slide over. */
-.plat-deck-card .plat-deck-head .logo-tile { position: relative; z-index: 1; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.plat-deck-card .plat-deck-head .logo-tile { position: relative; z-index: 1; transform: translateX(0); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .plat-deck-card[data-o="1"] .plat-deck-head .logo-tile { transform: translateX(calc(100cqw + var(--deck-pad) - 4px - 100%)); }
 .plat-deck-card[data-o="-1"] .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
 @media (max-width: 819px) {
@@ -1160,7 +1185,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   .plat-deck-ctl { display: none; }
   .plat-deck-card:not([data-o="0"]) .plat-deck-via,
   .plat-deck-card:not([data-o="0"]) .plat-deck-groups { opacity: 1; }
-  .plat-deck-card[data-o] .plat-deck-head .logo-tile { transform: none; transition: none; }
+  .plat-deck-card[data-o] .plat-deck-head .logo-tile { transform: translateX(0); transition: none; }
 }
 .constellation-pause {
   height: 38px;
@@ -1197,6 +1222,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .constellation.is-paused .constellation-item .logo-tile {
   animation-play-state: paused;
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .constellation-item {
   position: absolute;
   left: 50%;
@@ -1221,6 +1247,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .constellation-item:nth-child(9) { --n: 8; }
 .constellation-item:nth-child(10) { --n: 9; }
 .constellation-item:nth-child(11) { --n: 10; }
+/* home-skip:end */
 @keyframes constellation-spin { to { transform: rotate(360deg); } }
 
 .wave-grid { display: grid; gap: var(--space-8); align-items: center; }
@@ -1289,10 +1316,17 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .cta-signal { text-align: center; padding-bottom: var(--space-16); }
 .cta-inner { display: flex; flex-direction: column; align-items: center; }
 .cta-signal .section-head { margin-inline: auto; }
+.cta-signal .section-head .label { margin-inline: auto; }
 
 .integrations-page .page-head { padding-block: var(--space-12) var(--space-8); }
 .integrations-page .page-head .body-lg { max-width: var(--text-measure, 64ch); }
 .action-filter { margin-top: var(--space-8); }
+.action-filter-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.action-filter-toggle { display: none; }
 .action-filter-picks,
 .plat-action-picks {
   display: flex;
@@ -1302,6 +1336,97 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .action-group { margin-top: var(--head-gap); }
 .action-group .h3 { margin-bottom: var(--space-2); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
+@media (max-width: 767px) {
+  .is-action-enhanced .action-filter {
+    margin-top: var(--space-6);
+  }
+  .is-action-enhanced .action-filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 14px/20px var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+  }
+  .is-action-enhanced .action-filter-toggle:hover {
+    border-color: var(--teal);
+  }
+  .is-action-enhanced .action-filter-toggle:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .is-action-enhanced .action-filter-toggle.has-active {
+    background: var(--surface-tint);
+    border-color: var(--teal);
+  }
+  .is-action-enhanced .action-filter-toggle-text {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .is-action-enhanced .action-filter-toggle-label {
+    flex: none;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .is-action-enhanced .action-filter-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .is-action-enhanced .action-filter-toggle::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .is-action-enhanced .action-filter-toggle[aria-expanded="true"]::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+  }
+  .is-action-enhanced .action-filter-picks {
+    display: none;
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    max-height: min(55vh, 22rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: var(--space-2);
+  }
+  .is-action-enhanced .action-filter.is-open .action-filter-picks {
+    display: flex;
+  }
+  .is-action-enhanced .action-filter-picks .plat-action {
+    max-width: 100%;
+    min-height: 36px;
+    padding: var(--space-1) var(--space-3);
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .is-action-enhanced .action-filter-toggle::after {
+    transition: transform 0.15s ease;
+  }
+}
 .integration-card { list-style: none; }
 .integration-card .h3 { margin-top: var(--space-4); color: var(--ink); }
 .integration-card-main {
@@ -1337,6 +1462,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   color: var(--ink-wordmark);
 }
 .integrations-page.is-action-enhanced [data-action-group] { display: none; }
+/* home-skip:end */
 
 @media (max-width: 860px) {
   .pricing-signal { padding: var(--space-8); }
@@ -1346,6 +1472,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 /* On a narrow screen the orbit clips; show the same wrapping map reduced-motion uses. */
 @media (max-width: 639px) {
   .constellation { min-height: 0; padding-block: var(--space-6); }
+  /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
   .constellation-orbit {
     position: static;
     display: flex;
@@ -1362,6 +1489,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   }
   .constellation-item .logo-tile { animation: none; }
   .constellation-ctl { display: none; }
+  /* home-skip:end */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1636,7 +1764,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .posture-preview-labels label:nth-child(1) { color: var(--teal-bright); }
 .posture-preview-labels label:nth-child(2) { color: var(--yellow); }
-.posture-preview-labels label:nth-child(3) { color: var(--coral); }
+.posture-preview-labels label:nth-child(3) { color: var(--red-400); }
 .posture-preview[data-stop="0"] .posture-preview-labels label:nth-child(1),
 .posture-preview[data-stop="1"] .posture-preview-labels label:nth-child(2),
 .posture-preview[data-stop="2"] .posture-preview-labels label:nth-child(3) { box-shadow: inset 0 -3px 0 currentColor; }
@@ -1657,17 +1785,58 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 @keyframes posture-readout-in { from { opacity: 0; transform: translateY(12px); } }
 
+/* "Sound familiar?" (layouts/_partials/home/pains.html, data/pains.json).
+   One card per pain: the pain on the card's own ground, the relief on a
+   tinted panel inside it. Sides stack on narrow screens and each carries
+   its label; from 900px they sit side by side under one pair of column
+   labels, and the per-row labels stay for screen readers only. The marks
+   pair color with shape: a coral ring for the pain, a filled teal dot for
+   the relief. */
+.pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--stack-gap); }
+.pain-columns { display: none; }
+.pain-row.card { display: grid; gap: var(--space-6); padding: var(--space-6); }
+.pain-row.card > * + * { margin-top: 0; }
+.pain-before, .pain-after { min-width: 0; }
+.pain-before > * + *, .pain-after > * + * { margin-top: var(--space-2); }
+.pain-row.card .h3 { margin-top: var(--space-2); display: flex; align-items: baseline; gap: var(--space-3); }
+.pain-row.card .h3::before {
+  content: ""; flex: none; align-self: center;
+  width: var(--space-3); height: var(--space-3); border-radius: 50%;
+  border: var(--stroke-medium, 2px) solid var(--coral);
+}
+.pain-row.card .pain-after .h3::before { border-color: var(--teal); background: var(--teal); }
+.pain-row.card p:not(.h3):not(.label) { max-width: var(--text-measure); }
+.pain-after {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+}
+.pain-after p:not(.h3):not(.label) { color: var(--ink); }
+@media (min-width: 900px) {
+  .pain-columns, .pain-row.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--grid-gap); }
+  .pain-columns { margin: 0 0 var(--space-4); padding: 0 var(--space-6); }
+  .pain-columns .label + .label { padding-left: var(--space-6); }
+  .pain-row.card { align-items: stretch; }
+  .pain-before { padding: var(--space-6) 0; }
+  .pain-row .pain-side-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .pain-row.card .pain-side-label + .h3 { margin-top: 0; }
+}
+
 /* Issue #1249: Max Potential First Input Delay. The longest main-thread task
    on the home page is a Layout and Style pass with no script in it, because
    every section is laid out on first paint. Sections from the proof
    interlude down start below the first screen, so the browser skips their
    rendering until they near the viewport (content-visibility: auto). The
-   hero and #platforms stay out: they are on screen at load. The
+   hero, #pains and #platforms stay out: they are on or next to the first
+   screen at load. The
    contain-intrinsic-block-size values reserve each section's measured
    content height ("auto" remembers the real height once it has rendered),
    so the scrollbar and the #how, #trust and #download hash jumps do not
    move. Browsers without content-visibility ignore both declarations. */
-.home-signal > .section:not(#platforms) {
+.home-signal > .section:not(#platforms):not(#pains) {
   content-visibility: auto;
   contain-intrinsic-block-size: auto var(--cv-h, 800px);
 }

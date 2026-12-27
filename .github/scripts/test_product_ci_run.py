@@ -18,6 +18,8 @@ from unittest import mock
 
 import yaml
 
+from command_utils import write_python_stub
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SPEC = importlib.util.spec_from_file_location("product_ci_run", HERE / "product-ci" / "run.py")
@@ -29,7 +31,7 @@ SECRET = "tests/test_private_module.py::test_secret_branch assert token == 'hunt
 
 
 def _py(code):
-    return (sys.executable, "-c", code)
+    return (sys.executable, "-X", "utf8", "-c", code)
 
 
 class RunStepsTest(unittest.TestCase):
@@ -392,7 +394,7 @@ class RunStepsTest(unittest.TestCase):
         steps = run.windows_steps()
         self.assertEqual([step.label for step in steps], ["rust toolchain", "cargo test"])
         self.assertEqual(steps[0].argv, ("rustup", "toolchain", "install"))
-        self.assertEqual(steps[1].argv[:3], ("cargo", "test", "-p"))
+        self.assertEqual(steps[1].argv[:4], ("cargo", "test", "--no-fail-fast", "-p"))
         self.assertIn("blowhorn-winservice", steps[1].argv)
         self.assertEqual(steps[1].cwd, "engine/rust")
         self.assertEqual(steps[1].counts, "cargo")
@@ -450,8 +452,7 @@ def _fake_age(directory: Path, behaviour: str) -> Path:
     fail:    exits 1 after writing a partial file
     """
     directory.mkdir(parents=True, exist_ok=True)
-    script = directory / "age"
-    script.write_text(f"""#!{sys.executable}
+    body = f"""#!{sys.executable}
 import json, sys
 from pathlib import Path
 args = sys.argv[1:]
@@ -470,9 +471,8 @@ elif behaviour == "prefix":
 else:
     output.write_bytes(b"age-encryption.org/v1\\n")
     sys.exit(1)
-""")
-    script.chmod(0o755)
-    return script
+"""
+    return write_python_stub(directory, "age", body)
 
 
 def _every_file(directory: Path) -> list[Path]:
@@ -587,6 +587,13 @@ class ProductCiEncryptedLogWorkflowTest(unittest.TestCase):
                 self.assertTrue(install.get("timeout-minutes"))
                 self.assertLess(names.index("Install age"), steps.index(suite))
                 uploads = [step for step in steps if "upload-artifact" in str(step.get("uses", ""))]
+                # The rust job also keeps every case's outcome, as age ciphertext and nothing else.
+                results = [step for step in uploads if step["with"]["name"].startswith(f"product-ci-{job_id}-results-")]
+                self.assertEqual(len(results), 1, "every suite records its cases for the quality dashboard")
+                self.assertIn("PRODUCT_CI_RESULTS_DIR=", suite["run"])
+                for step in results:
+                    self.assertEqual(step["with"]["path"], "${{ runner.temp }}/product-ci-results/*.age")
+                uploads = [step for step in uploads if step not in results]
                 self.assertEqual(len(uploads), 1)
                 upload = uploads[0]
                 self.assertEqual(steps.index(upload), len(steps) - 1)
@@ -618,9 +625,8 @@ class FetchLogTest(unittest.TestCase):
         self.key = root / "key.txt"
         self.workdir = root / "work"
         self.workdir.mkdir()
-        gh = self.bin / "gh"
         # A downloaded run with attempts 1 and 2: each artifact in its own directory, as gh does for -p.
-        gh.write_text(f"""#!{sys.executable}
+        write_python_stub(self.bin, "gh", f"""#!{sys.executable}
 import sys
 from pathlib import Path
 args = sys.argv[1:]
@@ -631,15 +637,12 @@ for attempt in (1, 2):
     folder.mkdir(parents=True)
     (folder / "rust.log.age").write_text(f"CIPHER attempt {{attempt}} hunter2")
 """)
-        gh.chmod(0o755)
-        age = self.bin / "age"
-        age.write_text(f"""#!{sys.executable}
+        write_python_stub(self.bin, "age", f"""#!{sys.executable}
 import sys
 from pathlib import Path
 args = sys.argv[1:]
 Path(args[args.index("--output") + 1]).write_text(Path(args[-1]).read_text().replace("CIPHER", "PLAIN"))
 """)
-        age.chmod(0o755)
         self.env = mock.patch.dict(os.environ, {"PATH": os.pathsep.join([str(self.bin), "/usr/bin", "/bin"])})
         self.env.start()
 
@@ -689,13 +692,15 @@ class MakeTargetTest(unittest.TestCase):
             (product / "desktop").mkdir(parents=True)
             fake_bin = Path(tmp) / "bin"
             fake_bin.mkdir()
-            pnpm = fake_bin / "pnpm"
-            pnpm.write_text(f"#!/bin/sh\necho {SECRET!r}\n[ \"$1\" = test ] && echo '      Tests  5 passed (5)'\nexit 0\n")
-            pnpm.chmod(0o755)
+            write_python_stub(
+                fake_bin,
+                "pnpm",
+                f"#!{sys.executable}\nimport sys\nprint({SECRET!r})\nif len(sys.argv) > 1 and sys.argv[1] == 'test':\n    print('      Tests  5 passed (5)')\n",
+            )
             log = Path(tmp) / "desktop.log"
             # fake pnpm first, then the host PATH (empty entries dropped: they mean "current dir").
             path = os.pathsep.join(p for p in (str(fake_bin), *host_path.split(os.pathsep)) if p)
-            env = {"PATH": path, "HOME": tmp}
+            env = {**({k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "COMSPEC", "PATHEXT", "TEMP", "TMP")}), "PATH": path, "HOME": tmp}
             done = subprocess.run([make_bin, "-s", "product-ci", "SUITE=desktop", f"PRODUCT_DIR={product}",
                                    f"PRODUCT_CI_LOG={log}"], cwd=ROOT, env=env, capture_output=True, text=True,
                                   timeout=60)
@@ -760,6 +765,56 @@ class ProductCiConcurrencyTest(unittest.TestCase):
 
 
 
+class CaseResultsTest(unittest.TestCase):
+    LOG = (
+        "     Running unittests src/lib.rs (target\\debug\\deps\\blowhorn_cdp-0a1b2c.exe)\n"
+        "test timer::tests::fires ... ok\n"
+        "test live_chrome::types ... FAILED\n"
+        "test walk::slow ... ignored, needs Chrome\n"
+        "test result: FAILED. 1 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out\n"
+    )
+
+    def test_every_case_is_recorded_with_its_target_and_outcome(self):
+        body = run.results.document(self.LOG, platform="windows", suite="cargo-test", commit="a" * 40,
+                                    status=101, url="", scope=["blowhorn-cdp"])
+        self.assertEqual(body["result"], "failed")
+        self.assertEqual(body["counts"], {"passed": 1, "failed": 1, "ignored": 1})
+        self.assertEqual(body["cases"][1], ["blowhorn_cdp", "live_chrome::types", "fail"])
+        self.assertEqual(body["failed"], ["blowhorn_cdp::live_chrome::types"])
+
+    def test_a_build_that_never_reached_a_test_is_not_a_test_failure(self):
+        body = run.results.document("error[E0425]: cannot find value", platform="windows", suite="cargo-test",
+                                    commit="a" * 40, status=101, url="", scope=[])
+        self.assertEqual((body["result"], body["cases"]), ("did-not-run", []))
+
+
+class DesktopCaseResultsTest(unittest.TestCase):
+    REPORT = json.dumps({"testResults": [
+        {"name": "/home/runner/work/x/product/desktop/tests/a.test.ts", "status": "failed", "assertionResults": [
+            {"fullName": "a passes", "status": "passed"}, {"fullName": "a fails", "status": "failed"},
+            {"fullName": "a waits", "status": "todo"}]},
+        {"name": "D:\\a\\product\\desktop\\tests\\b.test.ts", "status": "failed", "assertionResults": []}]})
+
+    def document(self, report, status):
+        return run.results.document(report, platform="linux", suite="desktop-tests", commit="a" * 40,
+                                    status=status, url="", scope=["desktop"])
+
+    def test_every_case_is_recorded_under_its_file(self):
+        body = self.document(self.REPORT, 1)
+        self.assertEqual(body["counts"], {"passed": 1, "failed": 2, "ignored": 1})
+        self.assertEqual(body["result"], "failed")
+        self.assertEqual(body["failed"], ["desktop:tests/a.test.ts::a fails",
+                                          "desktop:tests/b.test.ts::the test file did not load"])
+
+    def test_a_run_that_stopped_before_the_tests_says_so(self):
+        self.assertEqual(self.document("", 1)["result"], "did-not-run")
+
+    def test_the_test_step_asks_for_the_json_report_only_when_recording(self):
+        step = lambda report: next(s for s in run.desktop_steps(report=report) if s.label == "test")
+        self.assertEqual(step(None).argv, ("pnpm", "test"))
+        self.assertIn("--outputFile.json=r.json", step(Path("r.json")).argv)
+
+
 class WindowsChromeStartWorkflowTest(unittest.TestCase):
     def test_the_fixed_option_keeps_checkout_and_public_output_boundaries(self):
         workflow = ROOT / ".github" / "workflows" / "windows-product-ci.yml"
@@ -795,7 +850,7 @@ class WindowsChromeStartWorkflowTest(unittest.TestCase):
 
 
 class ProductCiRustToolchainTest(unittest.TestCase):
-    """The rust job installs whatever product/engine/rust/rust-toolchain.toml pins.
+    """Each job installs whatever product/engine/rust/rust-toolchain.toml pins.
 
     The version must not be copied into this public repo: when the product
     raises the pin, this workflow has to follow without a second edit.
@@ -809,6 +864,16 @@ class ProductCiRustToolchainTest(unittest.TestCase):
         self.assertNotIn("default-toolchain 1.85", text)
         self.assertNotRegex(text, r"default-toolchain [0-9]")
         self.assertNotRegex(text, r"name: rust \([0-9]")
+
+    def test_every_job_installs_the_toolchain_before_its_suite(self):
+        # The desktop tests compile the analysis kernel to WebAssembly before
+        # the first test runs, so that job needs the toolchain as well.
+        for name, job in _product_ci_jobs().items():
+            runs = [step.get("run", "") for step in job["steps"]]
+            install = next((i for i, run in enumerate(runs) if "rustup toolchain install" in run), None)
+            suite = next(i for i, run in enumerate(runs) if "make product-ci" in run)
+            self.assertIsNotNone(install, name)
+            self.assertLess(install, suite, name)
 
 
 def _product_ci_jobs():

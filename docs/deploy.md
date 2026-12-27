@@ -48,13 +48,14 @@ lint and the tests of the scripts that read a workflow file run in
    `site-production-build`. Pull request checks do not upload this artifact.
 5. After the checks pass, the `deploy` job downloads that exact build,
    [verifies its security files](security-headers.md#securitytxt), and
-   publishes it to `gh-pages` with `peaceiris/actions-gh-pages`. The job has
-   `contents: write`, sets `CNAME` to `blowhorn.ai`, and adds `.nojekyll`.
-   `keep_files: true` preserves `pr-preview/` when production is updated.
-   Like layer5io/docs, this also retains deleted production files; removing
-   an obsolete published file requires deliberate cleanup on `gh-pages`.
-   If production publishing loses a concurrent `gh-pages` push, rerun `Site`
-   on `master`; unlike retention, the production publisher does not retry.
+   publishes it to `gh-pages` with `make site-publish`
+   ([`.github/scripts/site_publish.py`](../.github/scripts/site_publish.py)).
+   The job has `contents: write`, sets `CNAME` to `blowhorn.ai`, and adds
+   `.nojekyll`. The publisher replaces the production tree with the validated
+   build, including redirects and hidden files, while preserving `pr-preview/`.
+   Obsolete production files are removed in the same commit as the new build.
+   If a concurrent `gh-pages` push wins, the publisher retries from the latest
+   branch tip up to five attempts. A failed publish fails the workflow.
      Every sitemap page must also render exactly one nonempty meta description.
 
 ### Pull request deployment previews
@@ -276,6 +277,46 @@ answers `www.blowhorn.ai` with a redirect to `https://blowhorn.ai/`.
 dig +short CNAME www.blowhorn.ai   # expect: blowhorn-ai.github.io.
 curl -sI https://www.blowhorn.ai   # expect 301 to https://blowhorn.ai/
 ```
+
+### Cache lifetimes for static assets (issue #1068)
+
+GitHub Pages serves every file with `cache-control: max-age=600` and
+offers no way to change it from this repository, so the PageSpeed
+"Use efficient cache lifetimes" audit flags the hero videos no matter
+what lands here. Long lifetimes have to come from Cloudflare, which
+already serves the domain's DNS. The records above stay DNS only
+until GitHub has issued the origin certificate (the proxy hides the
+origin from GitHub's certificate check, which is what produced the
+HTTP 526 above). Once the certificate is issued and HTTPS is
+enforced, as it is now, the domain owner can put Cloudflare in the
+serving path:
+
+1. In the Cloudflare account, set the apex and `www` records to
+   proxied (orange cloud), keeping their targets unchanged. Set the
+   zone's SSL/TLS encryption mode to Full (strict): the origin
+   certificate is valid for blowhorn.ai, and anything weaker either
+   loops or downgrades the origin leg.
+2. Add one Cache Rule: hostname equals `blowhorn.ai` and URI path
+   starts with `/assets/` is eligible for cache, with edge TTL and
+   browser TTL both overridden to 1 year. Nothing else is cached
+   beyond the origin policy, so HTML keeps `max-age=600` and deploys
+   propagate within ten minutes.
+3. Verify: `make check-cache-headers` HEADs the home page and the
+   hero video assets and fails unless the assets carry the one-year
+   lifetime and HTML does not. Then rerun the desktop PageSpeed
+   test for the cache-insight audit.
+
+A one-year browser lifetime makes a same-name replacement stale, so
+a changed video, poster, or other `/assets/` file ships under a new
+filename (the pattern already in use, for example
+`battalion-thunder-poster-megaphone-1008.webp`). When a same-name
+replacement is unavoidable, purge that single URL in Cloudflare.
+
+Rollback is one switch per record: set apex and `www` back to DNS
+only and the site returns to exactly the serving described above.
+Only the domain owner can make these account changes; this section
+is the reviewed procedure for them, and the check above is how the
+result is verified.
 
 ## URLs
 

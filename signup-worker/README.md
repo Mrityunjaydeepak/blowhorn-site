@@ -24,6 +24,12 @@ address. The checks that come first are unchanged: body size, the honeypot
 (a filled `website` field sends nothing), validation and the per-IP rate
 limit. There is no Turnstile in this Worker today.
 
+`/api/support` also allows 5 new cases per address in each clock hour. Once
+that budget is used, new submissions receive 429 and store nothing. An
+identical retry of an existing submission still succeeds without spending
+another hourly slot. All requests continue to count toward the per-minute
+limit.
+
 The send never fails or slows the signup. The visitor gets the same 200 JSON
 or 303 redirect whether the email is sent, fails, throws or is skipped. It
 runs under `ctx.waitUntil` (awaited inline only when there is no `ctx`, as
@@ -125,11 +131,14 @@ proof. 0006 adds the retry bookkeeping (`forward_attempts`,
 `forward_last_status`, `next_forward_at`). Empty identity stays empty,
 never a placeholder email.
 
-0009 adds a unique index on the optional submission ID. The Worker inserts
-the record atomically before forwarding; a concurrent replay reads the
-original case and returns success. If the original request fails after
-insertion, the scheduled retry forwards that same case and creation proof.
-Existing rows and clients that omit the ID keep their existing behavior.
+0009 adds a unique index on the optional submission ID. A D1 batch inserts
+the case only when the hourly bucket has capacity and increments the bucket
+only when a new record was inserted. Both writes commit together. A concurrent
+replay reads the original case and returns success, even when the quota is
+full. Reusing the ID with different content returns 409 without charging the
+hourly bucket. If the original request fails after insertion, the scheduled
+retry forwards that same case and creation proof. Clients that omit the ID
+still create a new case and consume a slot for each accepted submission.
 
 The website generates an ID before sending the form, temporarily disables
 the submit button, and remembers the pending ID and a SHA-256 fingerprint
@@ -169,6 +178,11 @@ the cron trigger (every 15 minutes) retries it:
   neither and are never touched.
 - Each run sends at most 5 rows, oldest first, and skips rows younger than
   two minutes so it never races the request still forwarding them.
+- A Cloud `429` keeps the case pending without counting as a failed attempt.
+  The case is eligible again after `Retry-After` (seconds or HTTP date), or
+  15 minutes if no usable delay was returned. A `429` stops the current cron
+  batch without changing the rows it has not sent. This is a per-case delay,
+  not a change to the website or Cloud rate limits.
 - After failed attempt n (the request path's own try counts as the first)
   the next try waits 15 minutes times 2^(n-1), capped at 24 hours. After 10
   failures the row is left for investigation. A 409 means Cloud holds a

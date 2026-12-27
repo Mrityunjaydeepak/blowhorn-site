@@ -11,13 +11,13 @@ name: Cut desktop release
 # for Linux gates, sign, notarize, verify and cut the CLI tarball from the
 # signed DMG; attach the DMG and tarball to the public draft (and the DMG
 # to the private draft), publish both, and stamp the Homebrew cask.
-# In parallel with build-dmg.yml it calls build-windows.yml for the same
-# tagged commit. The publish job attaches the Windows preview installer, its
+# In parallel with build-dmg.yml it starts build-windows.yml, as its own run,
+# for the same tagged commit. The publish job attaches the Windows preview installer, its
 # .sha256 and Blowhorn-Preview.cer to the public draft only when that build
 # and its smoke succeeded and the artifact verifies
 # (release-desktop/stage_cut_windows.py); otherwise it publishes the Mac
 # build only and logs why Windows was left out. The draft is published once,
-# so immutable releases can stay on.
+# with everything the cut verified.
 #
 # BLOWHORN_RELEASE_TOKEN (blowhorn-ai org secret, selected for blowhorn and
 # blowhorn-site) is passed only to the prepare checkout/push and the
@@ -37,7 +37,7 @@ on:
         required: true
         type: string
       publisher:
-        description: "GitHub login of the person who published the site release"
+        description: "GitHub login of the maintainer who started the site cut"
         required: false
         type: string
         default: ""
@@ -98,9 +98,15 @@ jobs:
           set -euo pipefail
           # Only master or a maintenance line branch; never an arbitrary ref.
           [[ "$IN_PRODUCT_REF" =~ ^(master|release/[0-9]+\.[0-9]+\.x)$ ]] || { echo "product_ref must be master or release/X.Y.x, got $IN_PRODUCT_REF"; exit 1; }
-          python3 .github/scripts/release-desktop/parse_release.py --tag "$IN_SITE_TAG" --output "$GITHUB_OUTPUT"
+          python3 .github/scripts/release-desktop/parse_release.py --desktop-only --tag "$IN_SITE_TAG" --output "$GITHUB_OUTPUT"
           expected="${IN_SITE_TAG#v}"
           test "$IN_VERSION" = "$expected" || { echo "version $IN_VERSION does not match site tag $IN_SITE_TAG"; exit 1; }
+
+      - name: Require an unpublished site draft before any build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_TAG: ${{ inputs.site_tag }}
+        run: make desktop-cut-check-draft
 
       - name: Check out the product on the release branch (write token)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -206,12 +212,28 @@ jobs:
     name: Build and sign the Windows preview
     needs: prepare
     if: github.ref == 'refs/heads/master' && needs.prepare.outputs.ref != ''
-    uses: ./.github/workflows/build-windows.yml
-    with:
-      ref: ${{ needs.prepare.outputs.ref }}
-      version: ${{ needs.prepare.outputs.version }}
-    secrets:
-      DMG_SOURCE_TOKEN: ${{ secrets.DMG_SOURCE_TOKEN }}
+    # build-windows.yml runs as its own dispatched run, not through
+    # workflow_call: its signing environment's secrets reach it that way
+    # without this cut inheriting or passing any secret.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      run_id: ${{ steps.run.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Start the Windows build and wait for it
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCT_REF: ${{ needs.prepare.outputs.ref }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: python3 .github/scripts/release-desktop/run_windows.py
 
   publish:
     name: Attach the DMG to both releases
@@ -243,11 +265,14 @@ jobs:
         with:
           name: blowhorn-windows-preview
           path: windows-artifact
+          run-id: ${{ needs.windows.outputs.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Stage the Windows preview installer, or log why it is left out
         id: windows
         env:
           WINDOWS_RESULT: ${{ needs.windows.result }}
+          WINDOWS_RUN_ID: ${{ needs.windows.outputs.run_id }}
           PRODUCT_REF: ${{ needs.prepare.outputs.ref }}
           VERSION: ${{ needs.prepare.outputs.version }}
           ARTIFACT_DIR: windows-artifact

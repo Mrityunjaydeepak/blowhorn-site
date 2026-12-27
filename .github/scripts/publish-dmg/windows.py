@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fetch and verify the Windows preview build for the public vX.Y.Z release.
 
-publish-dmg.yml step `make dmg-windows`. Public releases are immutable, so the
-Windows installer must be on the draft before it is published; this step stages
+publish-dmg.yml step `make dmg-windows`. This publish path wants the
+Windows installer on the draft before it is published (attach-windows.yml
+adds a late one); this step stages
 it next to the DMG and release.sh uploads it with the DMG.
 
 Without WINDOWS_RUN_ID it writes windows=false and stages nothing: a release
@@ -55,7 +56,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "build-dmg"))
+from command_utils import command_argv  # noqa: E402
 from require_signed_ref import RefError, peel, require_signed_ref  # noqa: E402
 
 WORKFLOW_PATH = ".github/workflows/build-windows.yml"
@@ -87,7 +90,7 @@ def installer_name(version: str) -> str:
 
 
 def gh_json(*args: str) -> dict:
-    done = subprocess.run(["gh", *args], capture_output=True, text=True)
+    done = subprocess.run(command_argv("gh", *args), capture_output=True, text=True)
     if done.returncode != 0:
         raise WindowsError(f"gh {args[0]} {args[1]} failed (exit {done.returncode}): {done.stderr.strip()[:300]}")
     try:
@@ -248,7 +251,7 @@ def fetch(env: dict, lookup=peel) -> dict:
     with tempfile.TemporaryDirectory(prefix="windows-preview-") as tmp:
         folder = Path(tmp) / "artifact"
         done = subprocess.run(
-            ["gh", "run", "download", run_id, "--repo", repo, "--name", ARTIFACT, "--dir", str(folder)],
+            command_argv("gh", "run", "download", run_id, "--repo", repo, "--name", ARTIFACT, "--dir", str(folder)),
             capture_output=True,
             text=True,
         )

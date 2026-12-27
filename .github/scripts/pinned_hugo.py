@@ -20,8 +20,7 @@ SASS = ROOT / "tools" / "sass"
 
 def hugo_binary():
     """The pinned hugo, else a system one, else None."""
-    pinned = BIN / "hugo"
-    return str(pinned) if pinned.is_file() else shutil.which("hugo")
+    return shutil.which("hugo", path=str(BIN)) or shutil.which("hugo")
 
 
 def run_hugo(args):

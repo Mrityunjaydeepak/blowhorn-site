@@ -70,7 +70,9 @@ include .github/build/Makefile.show-help.mk
 #                      tokens.json drifted from the product's marketing/brand/
 #                      tokens.json, or .ui, .caption or .label in assets/css/site.css
 #                      drifted from the token sizes. Passes (and checks nothing)
-#                      when no product checkout is present (issue #436).
+#                      when no product checkout is present (issue #436). Always
+#                      fails when DESIGN.md's Foundations tables drifted from the
+#                      site tokens; make design-foundations rewrites them.
 #   api-reference-export
 #                      Write the public API spec from a local OpenAPI file:
 #                      make api-reference-export API_SPEC_SRC=path/to/openapi.yaml
@@ -123,6 +125,7 @@ include .github/build/Makefile.show-help.mk
 #   dmg-check          Sanity-check a disk image: make dmg-check DMG=path/to/file.dmg
 #   dmg-resolve, dmg-windows, dmg-download, dmg-cli, dmg-package, dmg-release,
 #   dmg-pin-download, dmg-sync-docs
+#   windows-attach     The attach step of attach-windows.yml (a late Windows build).
 #                      The steps of publish-dmg.yml (see docs/distribution.md).
 #   dmg-verify         Optional local macOS check of a packaged DMG's
 #                      signature and staple; not part of publish-dmg.yml.
@@ -252,6 +255,10 @@ site-preview-validate:
 site-preview-prune:
 	python3 .github/scripts/site_preview.py prune
 
+## Synchronize the validated production build to gh-pages, preserving PR previews.
+site-publish:
+	python3 .github/scripts/site_publish.py
+
 ## Build blowhorn.ai for production with optional base URL (what CI deploys).
 site-build: check-go check-deps
 	set -e; \
@@ -265,6 +272,8 @@ site-build: check-go check-deps
 
 ## Build the internal site (only /internal/, mounted from the blowhorn clone at BLOWHORN_DIR, default ../blowhorn) into public-internal/. Pass BASE_URL=... to set the base URL.
 site-internal-build: check-go check-deps check-blowhorn
+	python3 .github/scripts/internal_quality.py --results "$(or $(QUALITY_RESULTS_DIR),$(BLOWHORN_ABS)/../results)" \
+		--product "$(BLOWHORN_ABS)" --out .generated/quality-dashboard --assets .generated/quality-assets/internal/test-map.json
 	set -e; \
 	if [ -n "$(BASE_URL)" ]; then \
 		base_url="$(BASE_URL)"; \
@@ -393,7 +402,7 @@ check-security-headers: site-build
 check-urls: site-build
 	python3 .github/scripts/check-site-contract.py $(BUILD_DIR)
 
-## Validate every data file that has a JSON Schema in schemas/ (data/hero.json, data/machines.json, data/home_ai.json, data/roles.json, data/use_cases.json, data/solutions.json, data/themes.json, data/integrations.json, data/hero_demo.json, data/action_examples.json, data/tells.json, data/support.json, data/docs_events.json, data/activity_feed.examples.json, internal-worker/access.json).
+## Validate every data file that has a JSON Schema in schemas/ (data/hero.json, data/machines.json, data/home_ai.json, data/pains.json, data/roles.json, data/use_cases.json, data/solutions.json, data/themes.json, data/integrations.json, data/hero_demo.json, data/action_examples.json, data/tells.json, data/support.json, data/docs_events.json, data/activity_feed.examples.json, internal-worker/access.json).
 ## Role, use-case and solution schemas $ref shared line/text/card types; ajv -r loads that file.
 ## data/docs_events.json $refs the docs event payload types in schemas/defs/docs-event.schema.json (ajv -r).
 ## check_action_examples.py also requires every shipped registry action to have an example.
@@ -401,6 +410,7 @@ check-schemas:
 	npx --no-install ajv-cli validate --strict=false -s schemas/hero.schema.json -d data/hero.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/machines.schema.json -d data/machines.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/home_ai.schema.json -d data/home_ai.json
+	npx --no-install ajv-cli validate --strict=false -s schemas/pains.schema.json -d data/pains.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/posture.schema.json -d data/posture.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/roles.schema.json -r schemas/defs/cast-page.schema.json -d data/roles.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/use_cases.schema.json -r schemas/defs/cast-page.schema.json -d data/use_cases.json
@@ -473,6 +483,13 @@ check-feeds: site-build
 check-tips:
 	python3 .github/scripts/check_tips.py
 
+## Live check, no build: fail unless blowhorn.ai serves /assets/ with the
+## one-year cache lifetime and HTML with at most the origin's 600s
+## (issue #1068, docs/deploy.md). Reads the live site, so it is a manual
+## post-change check, not part of site-check.
+check-cache-headers:
+	python3 .github/scripts/check_cache_headers.py
+
 ## Source check, no build: fail if static/assets/brand/tokens.json drifted from
 ## the product's marketing/brand/tokens.json, or .ui, .caption or .label in
 ## assets/css/site.css drifted from the token sizes (issue #436). Passes (and
@@ -483,6 +500,13 @@ check-tips:
 ## the check reports by hand.
 check-tokens:
 	python3 .github/scripts/check_brand_tokens.py
+	python3 .github/scripts/check_design_foundations.py
+
+## Rewrite DESIGN.md's Foundations tables (color, type, spacing, radius, stroke,
+## shadow) from static/assets/brand/tokens.json. check-tokens fails until a
+## token change is followed by this.
+design-foundations:
+	python3 .github/scripts/check_design_foundations.py --write
 
 
 ## Production build, then fail if the default 1200x630 Open Graph image is
@@ -517,6 +541,10 @@ check-no-internal: site-build
 test-activity-feed:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/activity-feed.test.mjs
 
+.PHONY: test-home-signal
+test-home-signal: ## Run the hero demo script tests
+	node --test assets/js/home-signal.test.mjs
+
 ## Unit tests for the download page's script: the Windows waitlist form, the setup step for the visitor's system, and the release lookup.
 test-download:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/download.test.mjs
@@ -532,6 +560,10 @@ test-asset-catalog:
 ## Unit tests for the internal site's image lightbox: which clicks open it and which follow a link.
 test-image-lightbox:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/image-lightbox.test.mjs
+
+## Unit tests for card variant reassignment after a grid filter changes.
+test-card-deal:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/card-deal.test.mjs
 
 ## Unit tests for the home platform deck: card offsets as the deck loops, drag steps, and when autoplay may run.
 test-platform-deck:
@@ -549,6 +581,10 @@ test-build-windows:
 test-support:
 	node --test signup-worker/worker.test.mjs assets/js/support-form.test.mjs
 
+## Unit tests for the integrations page by-action filter (node:test, no extra dependencies).
+test-action-filter:
+	node --test assets/js/action-filter.test.mjs
+
 ## Unit tests for the resources page category filtering, aria-pressed state and hash deep-linking.
 test-resources:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/resources.test.mjs
@@ -558,15 +594,15 @@ test-pagefind-search:
 	node --test assets/js/pagefind-search.test.mjs
 
 ## The check-script tests that read a workflow file, so a workflow change can break them. They run in workflow-checks.yml, with the workflow lint. Any other test_*.py in .github/scripts is a site test and runs in site.yml (a new test defaults to the site).
-WORKFLOW_TESTS ?= test_cut_windows test_build_dmg test_build_windows test_windows_update_lab_workflow test_internal_catalog_mounts test_product_ci_run test_product_ci_tip test_publish_dmg_workflow test_regenerate_schemas test_release_desktop test_reuse_linux_gates test_site_preview test_sync_docs_workflow
+WORKFLOW_TESTS ?= test_attach_windows test_cut_windows test_build_dmg test_build_windows test_windows_update_lab_workflow test_internal_catalog_mounts test_product_ci_run test_product_ci_tip test_publish_dmg_workflow test_regenerate_schemas test_release_desktop test_reuse_linux_gates test_site_preview test_sync_docs_workflow
 SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildcard .github/scripts/test_*.py)))))
 
 ## Unit tests for the check scripts that read a workflow file (WORKFLOW_TESTS). What workflow-checks.yml runs after the lint.
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platform deck, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-onboarding test-asset-catalog test-image-lightbox test-platform-deck test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, hero demo, download page, asset catalog, image lightbox, card deal, action filter, platform deck, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
+test-scripts-site: test-internal-worker test-activity-feed test-download test-home-signal test-onboarding test-asset-catalog test-image-lightbox test-card-deal test-platform-deck test-proof-rotation test-support test-build-windows test-resources test-pagefind-search test-action-filter
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows and the Cloud auth smoke driver's checks.
@@ -697,10 +733,12 @@ cloud-auth-smoke:
 PRODUCT_DIR ?= product
 PRODUCT_CI_LOG ?= $(or $(RUNNER_TEMP),/tmp)/product-ci/$(SUITE).log
 PRODUCT_CI_ENCRYPTED_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-encrypted
+## Every suite run records its per-case results here for the quality dashboard.
+PRODUCT_CI_RESULTS_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-results
 product-ci:
 	@test -n "$(SUITE)" || (echo "usage: make product-ci SUITE=desktop|rust PRODUCT_DIR=<checkout>"; exit 1)
 	python3 .github/scripts/product-ci/run.py $(SUITE) --product "$(PRODUCT_DIR)" --log "$(PRODUCT_CI_LOG)" \
-		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)"
+		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)" --results-dir "$(PRODUCT_CI_RESULTS_DIR)"
 
 ## Run the fixed Windows Chrome launch fixtures, locally or in windows-product-ci.yml.
 PRODUCT_CI_WINDOWS_PYTHON ?= python3
@@ -757,6 +795,21 @@ docs-sync-start-checks:
 docs-sync-merge:
 	.github/scripts/sync-docs-merge.sh "$(SYNC_BRANCH)"
 
+## File new test results into the product's test-results branch (needs gh, age and the CI log key):
+## make product-ci-results PRODUCT_CLONE=<dir> RESULTS_WORKTREE=<dir> [DEPLOY=1]
+.PHONY: product-ci-results
+product-ci-results:
+	python3 .github/scripts/product-ci/collect.py --product "$(PRODUCT_CLONE)" --data "$(RESULTS_WORKTREE)" $(if $(DEPLOY),--deploy)
+
+.PHONY: desktop-cut-check-draft desktop-cut-parse-tag
+## Validate TAG as a desktop tag and pass the normalized tag and version to GITHUB_OUTPUT.
+desktop-cut-parse-tag:
+	python3 .github/scripts/release-desktop/parse_release.py --desktop-only --tag "$$TAG" --output "$$GITHUB_OUTPUT"
+
+## Check that SITE_TAG is an existing draft in GITHUB_REPOSITORY, before the paired desktop cut.
+desktop-cut-check-draft:
+	python3 .github/scripts/release-desktop/require_draft.py
+
 # publish-dmg.yml steps. Each reads its inputs from the environment, as the
 # workflow sets them; see the script headers in .github/scripts/publish-dmg/.
 
@@ -767,6 +820,10 @@ dmg-resolve:
 ## publish-dmg step 1b: with WINDOWS_RUN_ID, verify that build-windows.yml run (version, desktop-v tag commit, build and smoke, sha256, signer) and stage its installer, .sha256 and Blowhorn-Preview.cer in dist/windows/; without it, do nothing.
 dmg-windows:
 	python3 .github/scripts/publish-dmg/windows.py
+
+## attach-windows.yml: put the Windows build `make dmg-windows` staged on the already published release VERSION (never a draft or an immutable one; no other change to the release).
+windows-attach:
+	python3 .github/scripts/publish-dmg/attach_windows.py
 
 ## publish-dmg step 2b: with DMG_RUN_ID, verify that build-dmg.yml run (version, desktop-v tag commit, developer-id manifest matching the downloaded DMG, tarball sha256) and stage its CLI tarball and .sha256 in dist/cli/; without it, do nothing.
 dmg-cli:
@@ -844,6 +901,7 @@ clean:
 	check-tips \
 	check-tells \
 	check-tokens \
+	design-foundations \
 	check-api-reference \
 	api-reference-export \
 	check-theme \
@@ -856,6 +914,7 @@ clean:
 	site-preview-metadata \
 	site-preview-validate \
 	site-preview-prune \
+	site-publish \
 	build-production \
 	site-build \
 	site \
@@ -884,10 +943,12 @@ clean:
 	site-internal-verify \
 	test-internal-worker \
 	test-activity-feed \
+	test-home-signal \
 	test-proof-rotation \
 	test-download \
 	test-onboarding \
 	test-image-lightbox \
+	test-card-deal \
 	test-resources \
 	test-pagefind-search \
 	preview-internal \
@@ -914,6 +975,7 @@ clean:
 	build-dmg-log \
 	dmg-resolve \
 	dmg-windows \
+	windows-attach \
 	dmg-download \
 	dmg-cli \
 	dmg-package \

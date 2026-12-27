@@ -2,7 +2,7 @@
 """Stage the CLI tarball that a signed build-dmg.yml run already cut.
 
 publish-dmg.yml step `make dmg-cli`, after the DMG is downloaded. Public
-releases are immutable, so the CLI tarball must be on the draft before it is
+releases carry their CLI tarball from the start, so the CLI tarball must be on the draft before it is
 published; with DMG_RUN_ID, release.sh attaches the tarball and its .sha256 in
 the same `gh release create`, and a release run from any system publishes
 without a Mac.
@@ -42,8 +42,10 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "build-dmg"))
 sys.path.insert(0, str(HERE))
+from command_utils import command_argv  # noqa: E402
 from manifest import ManifestError, parse_manifest  # noqa: E402
 from require_signed_ref import RefError, peel, require_signed_ref  # noqa: E402
 from windows import RUN_ID, SHA256_LINE, VERSION, gh_json, sha256_file, write_outputs  # noqa: E402
@@ -125,7 +127,7 @@ def check_files(folder: Path, version: str) -> tuple[Path, str]:
 
 def download(run_id: str, repo: str, name: str, folder: Path) -> None:
     done = subprocess.run(
-        ["gh", "run", "download", run_id, "--repo", repo, "--name", name, "--dir", str(folder)],
+        command_argv("gh", "run", "download", run_id, "--repo", repo, "--name", name, "--dir", str(folder)),
         capture_output=True,
         text=True,
     )

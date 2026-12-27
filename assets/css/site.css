@@ -64,6 +64,18 @@
   --yellow-shade: #C99F00;
   --coral: #EE5A44;
   --coral-shade: #C2412F;
+  /* The red range, built on coral: DESIGN.md, "The red range". */
+  --red-50: #FEF2F0;
+  --red-100: #FEE2DD;
+  --red-200: #FFC6BC;
+  --red-300: #FFA192;
+  --red-400: #FF7A63;
+  --red-500: var(--coral);
+  --red-600: #D84734;
+  --red-700: #B93A27;
+  --red-800: #A03222;
+  --red-900: #732318;
+  --red-950: #40140D;
   --amber: #E39A30;
   --khaki: #C9995A;
   --khaki-shade: #97683A;
@@ -74,11 +86,6 @@
   --line-strong: #7A878C;
   --on-teal: #1E2117;
   --on-yellow: #1E2117;
-  /* The "Coming soon" sign on /download/ (Lee's reference art). Sign art only:
-     never a UI state, button or text colour (the not good / danger color is coral). */
-  --sign-red: #D32A00;
-  --sign-red-shade: #B32700;
-
   /* Light theme */
   --surface: #FFFFFF;
   --surface-raised: #F4F7F6;
@@ -94,6 +101,16 @@
   --link-hover: var(--near-black);
   --line: #D5DEDD;
   --focus-ring: var(--teal-deep);
+  --button-primary-edge: var(--teal-shade);
+  --button-tonal: var(--mint);
+  --button-tonal-hover: color-mix(in srgb, var(--mint) 78%, var(--teal));
+  --button-tonal-edge: var(--teal-shade);
+  --button-tonal-ink: var(--near-black);
+  --button-press: inset 0 2px 4px 0 rgba(30, 33, 23, 0.28);
+  /* Danger text and icons, and the solid danger fill under white text. */
+  --danger-text: var(--red-700);
+  --danger-solid: var(--red-700);
+  --danger-solid-hover: var(--red-800);
   --shadow-soft: 0 8px 24px rgba(30, 33, 23, 0.12);
 
   /* Liquid glass (light). Translucent surfaces over the ambient field; text
@@ -167,6 +184,12 @@
     --link-hover: var(--mint);
     --line: #3C494F;
     --focus-ring: var(--teal-bright);
+    --button-primary-edge: var(--teal);
+    --button-tonal: color-mix(in srgb, var(--teal-deep) 62%, var(--near-black));
+    --button-tonal-hover: color-mix(in srgb, var(--teal-deep) 85%, var(--near-black));
+    --button-tonal-edge: transparent;
+    --button-tonal-ink: var(--white);
+    --danger-text: var(--red-400);
     --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.45);
 
     --glass-fill: rgba(42, 46, 37, 0.52);
@@ -377,6 +400,7 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 
 /* A long path or address in running text breaks only when it cannot fit on
    a line of its own, so a page never scrolls sideways at 320px. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .prose { max-width: 62ch; overflow-wrap: break-word; }
 .prose > * + * { margin-top: var(--space-4); }
 .prose .h2 { margin-top: var(--space-8); }
@@ -385,6 +409,7 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 .prose li + li { margin-top: var(--space-2); }
 /* Docs steps keep their numbers; the global reset hides them everywhere else. */
 .prose.docs-page ol:not([class]) { list-style: decimal; padding-left: 1.5em; }
+/* home-skip:end */
 
 /* ---------- Docs reading (DESIGN.md, "Docs reading") ----------
    Long reading on docs pages: softer ink in dark, 17/28 prose, a 48ch
@@ -461,25 +486,38 @@ body.docs { --measure: var(--measure-docs); }
   white-space: nowrap;
   transition: background-color 120ms ease, color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
 }
+/* Three kinds, each a step quieter: a full fill, a tonal fill, a line (DESIGN.md,
+   "Buttons"). Lettering is never the link color, so none reads as a text link. */
 .button-primary {
   background: var(--teal);
-  border-color: var(--teal);
+  border-color: var(--button-primary-edge);
   color: var(--on-teal);
 }
-.button-primary:hover { box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 10px 22px -9px rgba(0, 117, 106, 0.52); }
-.button-secondary {
-  background: color-mix(in srgb, var(--mint) 63%, var(--charcoal));
-  border-color: var(--white);
-  color: var(--on-teal);
-}
-.button-secondary:hover { background: color-mix(in srgb, var(--mint) 55%, var(--charcoal)); }
-/* Tertiary Mint wash: link ink on a soft mint surface, without an outline. */
+.button-primary:hover { background: var(--teal-bright); }
+.button-primary:active { background: var(--teal); box-shadow: var(--button-press); }
+/* The 1px edges give back the pixel they save, so all three kinds are one size. */
+.button-secondary,
 .button-ghost {
-  background: var(--surface-tint);
-  border-color: transparent;
-  color: var(--link);
+  border-width: 1px;
+  padding: calc(var(--space-3) + 1px) calc(var(--space-6) + 1px);
 }
-.button-ghost:is(:hover, :focus-visible) { color: var(--link-hover); }
+.button-secondary {
+  background: var(--button-tonal);
+  border-color: var(--button-tonal-edge);
+  color: var(--button-tonal-ink);
+}
+.button-secondary:hover { background: var(--button-tonal-hover); }
+.button-secondary:active { background: var(--button-tonal-hover); box-shadow: var(--button-press); }
+.button-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.button-ghost:hover { background: var(--surface-tint); }
+.button-ghost:active { background: var(--surface-tint); box-shadow: var(--button-press); }
+@media (prefers-contrast: more) {
+  .button-secondary, .button-ghost { border-color: currentColor; }
+}
 .button svg { width: 18px; height: 18px; flex: none; }
 .brand-page .button svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -529,6 +567,7 @@ body.docs { --measure: var(--measure-docs); }
 }
 .mm-trigger:hover,
 .mm-top:hover,
+.mm-top[aria-current],
 .mm-item.is-open > .mm-trigger { color: var(--link); background: var(--glass-sheen); }
 .mm-chev {
   width: 7px;
@@ -602,9 +641,11 @@ body.docs { --measure: var(--measure-docs); }
   color: var(--ink);
 }
 .mm-link:hover,
-.mm-link:focus-visible { background: var(--glass-sheen); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-rim); }
+.mm-link:focus-visible,
+.mm-link[aria-current] { background: var(--glass-sheen); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-rim); }
 .mm-link-title { font-size: 14px; line-height: 20px; font-weight: 600; }
-.mm-link:hover .mm-link-title { color: var(--link); }
+.mm-link:hover .mm-link-title,
+.mm-link[aria-current] .mm-link-title { color: var(--link); }
 .mm-link-desc { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .mm-compact .mm-link { padding-block: 6px; }
 
@@ -629,7 +670,8 @@ body.docs { --measure: var(--measure-docs); }
   .mm-panel .card-field { --card-bg: var(--surface-tint); --card-chip: var(--surface); }
 }
 .mm-card-title { grid-row: 2; grid-column: 1; font-size: 15px; line-height: 21px; font-weight: 700; padding-right: var(--space-6); }
-.mm-card:hover .mm-card-title { color: var(--link); }
+.mm-card:hover .mm-card-title,
+.mm-card[aria-current] .mm-card-title { color: var(--link); }
 .mm-card-desc { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 /* Chrome logo on the Browser extension card: same asset and drop-shadow
    treatment as .download-icon on /download/, sized for the miniature art. */
@@ -968,6 +1010,7 @@ body.docs { --measure: var(--measure-docs); }
   .mm-trigger:hover,
   .mm-top:hover,
   .mm-item.is-open > .mm-trigger { background: transparent; }
+  .mm-top[aria-current] { background: transparent; color: var(--link); }
   .mm-panel,
   .mm-panel-wide {
     position: static;
@@ -987,6 +1030,12 @@ body.docs { --measure: var(--measure-docs); }
   .mm-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mm-link { margin-inline: 0; padding-inline: 0; min-height: 44px; align-content: center; }
   .mm-link:hover, .mm-link:focus-visible { box-shadow: none; background: transparent; }
+  .mm-link[aria-current] {
+    padding-inline: var(--space-3);
+    background: var(--glass-sheen);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--glass-rim);
+  }
 }
 @media (min-width: 600px) and (max-width: 1079px) {
   .mm-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1039,6 +1088,7 @@ body.docs { --measure: var(--measure-docs); }
 
 /* While the fan is the hero (data/hero.json art "fan"), the Platforms section drops its
    own copy of it so the page never shows the fan twice. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 html[data-hero-art="fan"] .platforms-fan { display: none; }
 
 /* The one-to-many motif, after archdev.ai's "signal": one source, thin wires, small
@@ -1056,10 +1106,12 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   stroke-width: var(--stroke-hairline);
   filter: drop-shadow(var(--shadow-soft));
 }
+/* home-skip:end */
 @keyframes fan-draw {
   from { stroke-dashoffset: 320; }
   to { stroke-dashoffset: 0; }
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .fan .fan-line {
   stroke-dasharray: 320;
   animation: fan-draw 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -1077,6 +1129,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   .fan .fan-line { animation: none; stroke-dasharray: none; }
   .fan .fan-pulse { display: none; }
 }
+/* home-skip:end */
 
 /* Hero stage: Major Blowhorn (locked-6) on his black ground, barking into your own
    Chrome while the post types itself key by key. One 7 s loop, CSS only: the two
@@ -1084,6 +1137,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
    lands. The rings reuse the sound wave's wave-pulse. Every illustration carries a
    Layer5 green: Caribbean Green rings, a Keppel active tab and Post button. */
 .stage { width: 100%; height: auto; display: block; }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .stage .stage-ground { fill: var(--near-black); }
 .stage .stage-window { fill: var(--surface); filter: drop-shadow(var(--shadow-soft)); }
 .stage .stage-tab { fill: var(--surface-tint); }
@@ -1115,6 +1169,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 .stage .stage-caret { animation: stage-caret 7s steps(28, end) infinite; }
 .stage .stage-send { transform-box: fill-box; transform-origin: center; animation: stage-send 7s ease-out infinite; }
 .stage .stage-done { animation: stage-done 7s ease-out infinite; }
+/* home-skip:end */
 @keyframes stage-bark { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-3px) rotate(-1deg); } }
 @keyframes stage-type-1 { 0% { transform: scaleX(0); } 30%, 100% { transform: scaleX(1); } }
 @keyframes stage-type-2 { 0%, 32% { transform: scaleX(0); } 62%, 100% { transform: scaleX(1); } }
@@ -1162,6 +1217,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 .card .h3 { margin-top: var(--space-4); }
 .card > .h3:first-child { margin-top: 0; }
 .card .label { margin-top: var(--space-1); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .card-icon {
   width: 40px; height: 40px;
   display: grid; place-items: center;
@@ -1170,6 +1226,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   color: var(--ink);
 }
 .card-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* home-skip:end */
 .card pre { margin-top: var(--space-4); max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Platforms */
@@ -1359,6 +1416,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   color: var(--white);
 }
 /* "Try saying" prompts: compact chat sizing, tail low on the left. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .agent-prompts .bubble {
   --bubble-stroke-w: 1px;
   --bubble-radius: 20px;
@@ -1368,10 +1426,17 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   margin: 0;
   padding: var(--space-3) var(--space-4);
   font-size: 16px; line-height: 24px;
+  /* Same colour as .bubble-fill, set on the text's own box so contrast
+     checkers read the mint fill, not the page behind it. */
+  background: var(--bubble-fill);
+  border-radius: var(--bubble-radius);
 }
+/* Links inside agent page text are underlined, so colour is not the only cue. */
+.agent-section p:not(.actions) a { text-decoration: underline; text-underline-offset: 2px; }
 @media (prefers-color-scheme: dark) {
   .agent-prompts .bubble { --bubble-lift: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4)); }
 }
+/* home-skip:end */
 .major-copy p:not(.bubble) { color: var(--ink-muted); max-width: 36rem; }
 @media (min-width: 720px) {
   .major-card {
@@ -1381,6 +1446,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   }
 }
 
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .major-gripes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 36rem; }
 .major-gripes li { color: var(--ink); }
 .major-gripes .label { display: block; color: var(--ink-muted); }
@@ -1407,6 +1473,7 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 .major-says-copy > * { margin: 0; }
 .major-says .label { color: var(--ink-muted); }
 .major-says-line { color: var(--ink-wordmark); margin-top: var(--space-1); }
+/* home-skip:end */
 
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1247) */
 /* ---------- Download page (layouts/download.html) ----------
@@ -1693,11 +1760,11 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   filter: drop-shadow(0 6px 10px rgba(30, 33, 23, 0.22));
   animation: soon-sign-swing 2.4s ease-out 0.4s both;
 }
-.soon-sign-string { fill: none; stroke: var(--sign-red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.soon-sign-edge { fill: var(--sign-red-shade); }
-.soon-sign-face { fill: var(--sign-red); }
+.soon-sign-string { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.soon-sign-edge { fill: var(--coral-shade); }
+.soon-sign-face { fill: var(--coral); }
 .soon-sign-rim { fill: none; stroke: var(--white); stroke-opacity: 0.18; stroke-width: 1.5; }
-.soon-sign-text { fill: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: 0.06em; }
+.soon-sign-text { fill: var(--near-black); font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: 0.06em; }
 .soon-sign-nail { fill: var(--charcoal); }
 .soon-sign-glint { fill: var(--white); fill-opacity: 0.55; }
 @keyframes soon-sign-swing {
@@ -1915,6 +1982,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
    (a "Plan-gated" header stays on one line); a description's may. */
 .docs-page table:not(.coverage) { --table-key-cap: 14rem; }
 .docs-page table:not(.coverage) :is(th, td):first-child { width: 1%; }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .docs-page .table-key { display: block; width: max-content; max-width: var(--table-key-cap); min-width: min-content; }
 .docs-page table:not(.coverage) th:not(.table-desc) { white-space: nowrap; }
 /* An action's name is a phrase ("Amplify a post (repost, quote, like, upvote
@@ -1927,6 +1995,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
 .table-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* The edge mask below would clip the focus ring, so a focused table drops it. */
 .table-scroll:focus-visible { -webkit-mask-image: none; mask-image: none; }
+/* home-skip:end */
 /* Code in any table breaks only between words, never inside one. In a docs
    table it is an identifier and never wraps at all (no break even at a
    hyphen); a longer command elsewhere, as in the field manual, may still
@@ -1942,11 +2011,13 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
    widths go by position: Versions takes no description floor, and the
    Suite column (the second) keeps the 12rem one, so most suite names stay
    whole, and the failing tests get the rest. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .docs-page .table-scroll table.browser-runs td code { display: block; width: fit-content; white-space: normal; }
 .docs-page .table-scroll table.browser-runs td code + br { display: none; }
 .docs-page .table-scroll table.browser-runs td code + br + code { margin-top: var(--space-1); }
 .docs-page .table-scroll table.browser-runs:not(.coverage) td.table-desc { min-width: 0; }
 .docs-page .table-scroll table.browser-runs:not(.coverage) td:nth-child(2) { min-width: 12rem; }
+/* home-skip:end */
 /* Scroll affordance: while a table has more to either side, that edge fades
    out (a mask, so it works over any ground, the dark glow included). Driven
    by the wrapper's own scroll position; a table that fits has no fade.
@@ -1968,6 +2039,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
   to { background-color: var(--surface); box-shadow: inset calc(-1 * var(--stroke-hairline)) 0 0 var(--line-strong); }
 }
 @supports (animation-timeline: scroll()) {
+  /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
   .table-scroll {
     scroll-timeline: --table-x inline;
     animation: table-scroll-edges linear both;
@@ -1975,6 +2047,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--table-fade-start), #000 calc(100% - var(--table-fade-end)), transparent);
     mask-image: linear-gradient(to right, transparent, #000 var(--table-fade-start), #000 calc(100% - var(--table-fade-end)), transparent);
   }
+  /* home-skip:end */
   /* From 640px a docs table's first column (the tool, flag or field each row
      is about) stays put while the rest scrolls under it. It takes the page
      surface and a neutral column rule only once the table has scrolled, so a
@@ -1996,6 +2069,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
 /* A status the reader must see before the page, such as a draft: surface-tint is the brand's callout ground. */
 /* Trust Center (/legal/) */
 .page .section-body > .h2 + .grid { margin-top: var(--space-6); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .policy-card .h3 a { color: var(--ink); text-decoration: none; }
 .policy-card .h3 a:hover { color: var(--link); }
 .policy-status {
@@ -2025,6 +2099,7 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
 @media (min-width: 720px) {
   .empty-state { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
+/* home-skip:end */
 
 /* Whole-card links (10 Oct): the card is the link, no underlines on card text. The lift,
    its transition and its reduced-motion rule are cards.css's alone. */
@@ -2093,12 +2168,6 @@ body { background: var(--surface); }
     0 8px 18px -8px rgba(30, 33, 23, 0.28);
 }
 
-/* Keep the primary fill at full Keppel. The inset edge provides the gloss without washing it out. */
-.button-primary {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 0 rgba(0, 0, 0, 0.10), 0 8px 18px -8px rgba(0, 143, 128, 0.65);
-}
-/* Preserve a visible outline where the secondary's white border meets a light card. */
-.button-secondary { box-shadow: 0 0 0 1px var(--line-strong); }
 /* A disabled button reads as unavailable: flat, muted, no hover, no lift. */
 .button:disabled,
 .button:disabled:hover {
@@ -2128,6 +2197,7 @@ body { background: var(--surface); }
 /* Docs figures: screenshots and design exports on reference pages (#746).
    The image keeps its own aspect ratio and shrinks to the column; the caption
    reads as a quiet note under it. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .docs-main .docs-figure { margin: var(--space-6) 0; }
 .docs-main .docs-figure img { width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--line); }
 .docs-main .docs-figure--narrow { max-width: 380px; }
@@ -2135,6 +2205,7 @@ body { background: var(--surface); }
 
 /* Search results overlay text, so they sit on the strong fill. */
 .td-offline-search-results { background: var(--glass-fill-strong); -webkit-backdrop-filter: blur(28px) saturate(var(--glass-saturate)); backdrop-filter: blur(28px) saturate(var(--glass-saturate)); }
+/* home-skip:end */
 
 /* Fallbacks: no backdrop-filter, less transparency or more contrast all mean
    solid surfaces with a visible edge. */
@@ -2523,6 +2594,30 @@ body { background: var(--surface); }
 .chip-khaki { background: var(--khaki); }
 .chip-khaki-shade { background: var(--khaki-shade); }
 .chip-leather { background: var(--leather); }
+.chip-red-50 { background: var(--red-50); }
+.chip-red-100 { background: var(--red-100); }
+.chip-red-200 { background: var(--red-200); }
+.chip-red-300 { background: var(--red-300); }
+.chip-red-400 { background: var(--red-400); }
+.chip-red-500 { background: var(--red-500); }
+.chip-red-600 { background: var(--red-600); }
+.chip-red-700 { background: var(--red-700); }
+.chip-red-800 { background: var(--red-800); }
+.chip-red-900 { background: var(--red-900); }
+.chip-red-950 { background: var(--red-950); }
+/* The red range: one row a step, the swatches meeting as one ramp. */
+.red-range { list-style: none; margin-top: var(--space-4); padding: 0; }
+.red-range li { display: grid; grid-template-columns: 56px 4.5rem 5rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3); }
+.red-range .swatch-chip { align-self: stretch; min-height: 40px; }
+.red-range li:first-child .swatch-chip { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.red-range li:last-child .swatch-chip { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.red-range .ui { color: var(--ink); }
+.red-range code { background: none; padding: 0; color: var(--ink-muted); user-select: all; }
+@media (max-width: 479px) {
+  .red-range li { grid-template-columns: 56px auto minmax(0, 1fr); padding-block: 0; }
+  .red-range .swatch-chip { grid-row: span 2; }
+  .red-range .muted { grid-column: 2 / -1; padding-bottom: var(--space-2); }
+}
 
 /* Type */
 .type-card > * + * { margin-top: var(--space-2); }
@@ -2693,12 +2788,15 @@ body { background: var(--surface); }
 
 /* home-skip:end */
 /* Sound wave section */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .wave-visual { display: flex; justify-content: center; margin: 1.5rem 0; }
 .wave-visual svg { width: min(100%, 400px); height: auto; overflow: visible; }
 .wave-visual circle { fill: none; stroke: var(--teal, currentColor); stroke-width: 2; opacity: .6; transform-origin: 200px 60px; animation: wave-pulse 3s ease-out infinite; }
 .wave-visual circle:nth-child(2) { animation-delay: .3s; } .wave-visual circle:nth-child(3) { animation-delay: .6s; }
 .wave-visual circle:nth-child(4) { animation-delay: .9s; } .wave-visual circle:nth-child(5) { animation-delay: 1.2s; }
+/* home-skip:end */
 @keyframes wave-pulse { 0% { opacity: .8; transform: scale(.9); } 100% { opacity: .15; transform: scale(1.05); } }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 @media (prefers-reduced-motion: reduce) { .wave-visual circle { animation: none; } }
 .wave-speech { margin: 2rem auto 1rem; max-width: 36rem; }
 
@@ -2710,8 +2808,11 @@ body { background: var(--surface); }
   text-align: center;
 }
 .download-cta .section-head { margin-inline: auto; }
+.download-cta .section-head .label { margin-inline: auto; }
+/* home-skip:end */
 .download-cta-icon { width: 64px; height: 64px; filter: drop-shadow(0 10px 18px rgba(30, 33, 23, 0.22)); }
 
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .thanks-page { padding-block: var(--space-16) var(--space-12); }
 .thanks-head { text-align: center; max-width: 44rem; margin-inline: auto; }
 .thanks-head h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; }
@@ -2719,6 +2820,7 @@ body { background: var(--surface); }
 .thanks-head .thanks-sub { color: var(--ink-muted); }
 .thanks-lead { margin-top: var(--space-4); color: var(--ink-muted); }
 .thanks-lead a { color: var(--ink); font-weight: 500; }
+/* home-skip:end */
 
 .steps {
   list-style: none;
@@ -2732,6 +2834,7 @@ body { background: var(--surface); }
 @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .step { display: grid; justify-items: center; align-content: start; gap: var(--space-4); text-align: center; min-width: 0; }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .step-num {
   width: 28px; height: 28px;
   display: grid; place-items: center;
@@ -2755,11 +2858,13 @@ body { background: var(--surface); }
 .step-text { max-width: 17rem; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
 .step-text b { color: var(--ink); font-weight: 600; }
 .step-action { margin-top: calc(var(--space-1) * -1); }
+/* home-skip:end */
 
 /* Mini UIs: small, crisp drawings of the real thing, in the site's tokens. */
 .mini { position: relative; font: 500 11px/1.3 var(--font-sans); color: var(--ink); }
 .mini b { font-weight: 600; }
 .mini small { display: block; font-size: 10px; color: var(--ink-muted); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .mini-title { margin: 0; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
 .mini-cursor { position: absolute; width: 14px; height: 19px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
 .mini-cursor path { fill: var(--white); stroke: var(--near-black); stroke-width: 1.2; stroke-linejoin: round; }
@@ -2823,6 +2928,7 @@ body { background: var(--surface); }
 @media (prefers-contrast: more) {
   .step-stage { background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
 }
+/* home-skip:end */
 
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1247) */
 /* ---------- Agentic AI Marketing (/agents/) ---------- */
@@ -2883,7 +2989,7 @@ body { background: var(--surface); }
   --term-rule: rgba(30, 33, 23, 0.1);
   --tk-key: #00756A;     /* keys, tags, list markers */
   --tk-str: #8A5A2B;     /* strings */
-  --tk-num: #C2412F;     /* numbers, literals */
+  --tk-num: var(--red-700);     /* numbers, literals */
   --tk-head: #1E2117;    /* headings */
   --tk-punct: #5B6A70;
   --tk-builtin: #7A5C00;
@@ -2908,7 +3014,7 @@ body { background: var(--surface); }
     --term-rule: rgba(255, 255, 255, 0.08);
     --tk-key: #5FE3C8;
     --tk-str: #F2D06B;
-    --tk-num: #FF9A85;
+    --tk-num: var(--red-300);
     --tk-head: #FFFFFF;
     --tk-punct: #A3AEB2;
     --tk-builtin: #A6EBDF;
@@ -2916,6 +3022,7 @@ body { background: var(--surface); }
     border-color: rgba(255, 255, 255, 0.08);
   }
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .term-bar {
   display: flex; align-items: center; gap: var(--space-3);
   min-height: 40px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
@@ -2927,6 +3034,7 @@ body { background: var(--surface); }
 .term-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--coral); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2); }
 .term-dots i:nth-child(2) { background: var(--yellow); }
 .term-dots i:nth-child(3) { background: var(--teal); }
+/* home-skip:end */
 .term-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--term-ink); font-weight: 500; }
 .term-lang {
   flex: none; padding: 2px 8px; border-radius: var(--radius-pill);
@@ -2942,6 +3050,7 @@ body { background: var(--surface); }
 .term-copy svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .term-copy:hover { color: var(--term-ink); border-color: var(--term-rule); background: var(--glass-sheen); }
 .term-copy.is-copied { color: var(--tk-key); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .term-body .highlight, .term-body pre { margin: 0; background: transparent; border-radius: 0; }
 .term-body pre {
   padding: var(--space-4) var(--space-4) var(--space-4) var(--space-4);
@@ -2950,7 +3059,9 @@ body { background: var(--surface); }
 }
 .term-body pre:focus-visible { outline-offset: -3px; }
 .term-body code { background: none; padding: 0; color: inherit; font-size: inherit; line-height: inherit; }
+/* home-skip:end */
 .term-ps { color: var(--tk-prompt); font-weight: 700; -webkit-user-select: none; user-select: none; }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .term-output .term-body pre { color: var(--term-muted); }
 @media (max-width: 480px) {
   .term-lang { display: none; }
@@ -2966,6 +3077,7 @@ body { background: var(--surface); }
 .term .chroma .ge { font-style: italic; }
 .term .chroma .gs { font-weight: 700; }
 .term .chroma .err { color: inherit; background: none; }
+/* home-skip:end */
 
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1247) */
 /* ---------- Try saying: speech bubbles ---------- */
@@ -3021,7 +3133,9 @@ body { background: var(--surface); }
 .agent-section .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .agent-section > .section-head + .body-lg { margin-top: var(--intro-gap); }
 .agent-section > .body-lg + .agent-prompts,
-.agent-section > :not(.section-head) + .actions { margin-top: var(--grid-gap); }
+.agent-section > :not(.section-head) + .actions,
+.agent-section > .agent-grid + p.muted,
+.agent-section > .agent-prompts + p.muted { margin-top: var(--grid-gap); }
 .agent-cta .actions { justify-content: center; }
 @media (max-width: 639px) { .agent-section .actions { justify-content: center; } }
 /* Related-page labels come from data and can outrun a 320px screen: let
@@ -3039,11 +3153,16 @@ body { background: var(--surface); }
 .agent-grid, .agent-tile, .agent-tile-copy { min-width: 0; }
 
 .agent-tile-copy { display: grid; gap: 2px; overflow-wrap: anywhere; }
+/* Four across leaves no room for a long product name beside its mark, so
+   comparison tiles stack the two. */
+@media (min-width: 1080px) { .versus-grid .agent-tile { flex-direction: column; align-items: flex-start; } }
 
 /* Blowhorn vs <competitor> pages (/compare/<slug>/, layouts/versus.html).
    Built on the Agentic AI Marketing glass components. */
 .versus-page .agent-mark-xl { font-size: 1.6rem; }
 .versus-page .agent-hero-plus { font-size: 1.25rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.versus-honest-fit { padding: var(--card-pad); margin-bottom: var(--head-gap); border-radius: var(--radius-lg, 16px); }
+.versus-honest-fit__lead { max-width: var(--text-measure); margin: 0; }
 /* Four presentation patterns, one per kind of information, so the page reads as
    a sequence instead of a stack of identical cards (tokens: --teal, --teal-deep,
    --teal-bright, --surface-tint, --line, --line-strong, --ink-muted, --radius-lg,
@@ -3209,14 +3328,17 @@ body { background: var(--surface); }
 .page-head + *,
 section > .h2 + :not(p),
 section > h2 + :not(p) { margin-top: var(--head-gap); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .page .prose > .h2, .prose h2 { margin-top: calc(var(--head-gap) * 2); }
 /* An h2 directly under the page h1 keeps the standard head gap, not the doubled section gap. */
 .prose h1 + h2, .prose .h1 + .h2, .prose h1 + .h2 { margin-top: var(--head-gap); }
 .prose h2 + *, .prose .h2 + * { margin-top: var(--intro-gap); }
 .prose h3, .prose .h3 { margin-top: var(--head-gap); }
+/* home-skip:end */
 
 /* Grids and cards. */
 .grid, .agent-prompts, .agent-grid { gap: var(--grid-gap); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .agent-faq { gap: var(--stack-gap); }
 /* Docs cards (Start here, quadrants, platform lists): the children are spans,
    so without a column layout the title and description run together inline and
@@ -3235,8 +3357,11 @@ a.card.docs-card > * { margin-top: 0; }
    lists, quotes and headings keep --text-measure, while tables, code cards,
    figures and card grids use the full width. The docs pages use it. */
 .prose.prose-fluid { max-width: none; }
+/* home-skip:end */
 .prose-fluid > :is(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6, .section-index) { max-width: var(--text-measure); }
 .agent-cta p { margin-inline: auto; }
+/* The button row is a paragraph too, but it is not running text. */
+.agent-cta p.actions { max-width: none; }
 
 /* Inline copy for runnable `blowhorn ...` commands in prose (assets/js/code-card.js) */
 .code-copy-inline {
@@ -3250,6 +3375,7 @@ a.card.docs-card > * { margin-top: 0; }
 .code-copy-inline.is-copied { color: var(--link); }
 
 /* Major Blowhorn page (/major/). Spacing reads the rhythm tokens above. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .major-hero { display: grid; gap: var(--grid-gap); align-items: center; padding-block: var(--head-gap) 0; }
 /* The hero quote is the General's line, so it carries his avatar and name in
    the style of the "The Major says" callout (round art on cream, label).
@@ -3293,6 +3419,7 @@ a.card.docs-card > * { margin-top: 0; }
 .major-troop-links a::after { content: "\2192"; content: "\2192" / ""; }
 /* Deep links from the home army land here: ring the card so it is easy to find. */
 .major-troop:target { box-shadow: 0 0 0 3px var(--focus-ring); }
+/* home-skip:end */
 @media (prefers-reduced-motion: no-preference) {
   .major-troop:target { animation: major-troop-arrive 1.8s ease-out 1; }
   @keyframes major-troop-arrive {
@@ -3301,6 +3428,7 @@ a.card.docs-card > * { margin-top: 0; }
     100% { box-shadow: 0 0 0 3px var(--focus-ring); }
   }
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .major-troop-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 10px; }
 @media (min-width: 900px) {
   .major-hero { grid-template-columns: 1.2fr 1fr; }
@@ -3317,12 +3445,15 @@ a.card.docs-card > * { margin-top: 0; }
 /* Army pieces that live pages still use: the platform strip (compare pages), .army-name (AI page) and the keyframes the home machines animations use. The rest of the army board is in army.css. */
 .army-plats { list-style: none; margin: 0; padding: 0; position: relative; }
 .army-name { font-family: var(--font-display); font-weight: 800; line-height: 1.15; }
+/* home-skip:end */
 @keyframes army-shout { 0% { transform: scale(0.95) rotate(-1deg); } 60% { transform: scale(1.02); } 100% { transform: none; } }
 @keyframes army-enlist { from { transform: scale(0.5); opacity: 0; } }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .army-plats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
 .army-plats img { display: block; width: 32px; height: 32px; padding: 5px; object-fit: contain; background: var(--white); border-radius: 8px; box-shadow: var(--shadow-soft); }
 .army-plats img.is-hit { animation: army-hop 0.45s ease-out both; }
 .army-plats li:nth-child(2) img { animation-delay: 70ms; } .army-plats li:nth-child(3) img { animation-delay: 140ms; } .army-plats li:nth-child(4) img { animation-delay: 210ms; } .army-plats li:nth-child(5) img { animation-delay: 280ms; } .army-plats li:nth-child(6) img { animation-delay: 350ms; } .army-plats li:nth-child(7) img { animation-delay: 420ms; }
+/* home-skip:end */
 @keyframes army-hop { 50% { transform: translateY(-6px) scale(1.1); } }
 
 /* Social proof (layouts/_partials/social-proof.html). Glass surfaces, low density.
@@ -3451,11 +3582,13 @@ a.card.docs-card > * { margin-top: 0; }
 /* Rotating proof (solutions pages): one quote at a time. The first quote
    shows with no JavaScript; the nav only appears once
    proof-rotation.js has made it work, so a dead button never ships. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .proof-rotate-item { display: none; margin: 0; padding: var(--card-pad, var(--space-6)); border-radius: 1.25rem; }
 .proof-rotate-item.is-current { display: block; }
 .proof-rotate-item blockquote { margin: 0 0 var(--space-4); }
 .proof-rotate-nav { display: none; gap: var(--space-3); margin-top: var(--space-4); }
 .proof-rotate.is-rotating .proof-rotate-nav { display: flex; }
+/* home-skip:end */
 @media (prefers-reduced-motion: reduce) {
   .proof-ticker-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .proof-ticker-track { animation: none; flex-wrap: wrap; width: auto; row-gap: var(--space-3); }
@@ -3596,12 +3729,14 @@ a.card.docs-card > * { margin-top: 0; }
   background: linear-gradient(135deg, hsl(var(--af-hue, 170) 68% var(--af-l1, 30%)), hsl(calc(var(--af-hue, 170) + 36) 72% var(--af-l2, 30%)));
 }
 /* Twelve monogram hues, one per userId step (monogramHue). */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .af-hue-0 { --af-hue: 0; --af-l1: 46%; --af-l2: 34%; }
 .af-hue-1 { --af-hue: 30; --af-l1: 39%; --af-l2: 27%; }
 .af-hue-2 { --af-hue: 60; --af-l1: 27%; --af-l2: 29%; }
 .af-hue-3 { --af-hue: 90; --af-l1: 29%; --af-l2: 30%; }
 .af-hue-4 { --af-hue: 120; --af-l1: 31%; --af-l2: 29%; }
 .af-hue-5 { --af-hue: 150; --af-l1: 30%; --af-l2: 31%; }
+/* home-skip:end */
 .af-hue-6 { --af-hue: 180; --af-l1: 29%; --af-l2: 34%; }
 .af-hue-7 { --af-hue: 210; --af-l1: 46%; --af-l2: 34%; }
 .af-hue-8 { --af-hue: 240; --af-l1: 46%; --af-l2: 34%; }
@@ -4119,7 +4254,7 @@ a.card.docs-card > * { margin-top: 0; }
 .ai-persona .ai-robo { width: clamp(120px, 22vw, 200px); height: auto; }
 .ai-persona figcaption { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .ai-status { display: inline-block; padding: .2rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .02em; background: color-mix(in srgb, var(--teal-bright) 10%, transparent); color: var(--teal-deep); }
-.ai-soon { background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--coral-shade); }
+.ai-soon { background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--danger-text); }
 .ai-code-grid { display: grid; gap: var(--space-4); }
 @media (min-width: 860px) { .ai-code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .ai-note { margin-top: var(--space-3); }
@@ -4128,7 +4263,6 @@ a.card.docs-card > * { margin-top: 0; }
 .ai-ways h3 a { color: inherit; }
 @media (prefers-color-scheme: dark) {
   .ai-status { color: var(--teal-bright); }
-  .ai-soon { color: color-mix(in srgb, var(--coral) 72%, var(--white)); }
 }
 
 /* home-skip:end */
@@ -4229,6 +4363,7 @@ a.card-link:focus-visible, a.docs-card:focus-visible, a.platform:focus-visible, 
   a.card-link:focus-visible::after, a.docs-card:focus-visible::after, a.platform:focus-visible::after, a.agent-tile:focus-visible::after { transform: none; }
 }
 a.card-link > :first-child, a.docs-card > :first-child { padding-right: var(--space-8); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 a.agent-tile { padding-right: var(--space-6); }
 
 /* Field Manual (layouts/field-manual.html): the platform action matrix and
@@ -4341,6 +4476,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
     color: var(--ink-wordmark);
   }
 }
+/* home-skip:end */
 
 /* Tabbed examples: tokens only, so Reveille and Signal both pick them up.
    Without JS every pane is visible. JS adds .is-enhanced and [hidden].
@@ -4350,6 +4486,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
    content under the selected tab. Never pills: the shape is a folder tab,
    squared at the bottom, joined to its panel. */
 .tabs { margin: var(--space-4) 0 var(--space-8); }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tabs-list {
   display: flex;
   flex-wrap: wrap;
@@ -4398,6 +4535,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
   color: var(--ink);
 }
 .tabs-soon > * + * { margin-top: var(--space-2); }
+/* home-skip:end */
 .action-example { margin-top: var(--head-gap); }
 .action-shot img {
   display: block;
@@ -4406,6 +4544,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
   border-radius: var(--radius-md);
   box-shadow: 0 0 0 var(--stroke-hairline) var(--line);
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .agent-platform-list { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
 .agent-platform > * + * { margin-top: var(--space-3); }
 
@@ -4440,6 +4579,7 @@ a.docs-card.platform-card[href$="/youtube/"]::before { background-image: url("..
 a.docs-card.platform-card[href$="/instagram/"]::before { background-image: url("../assets/platforms/instagram-simple-icons.svg"); background-size: 22px 22px; }
 a.docs-card.platform-card[href$="/tiktok/"]::before { background-image: url("../assets/platforms/tiktok-simple-icons.svg"); background-size: 22px 22px; }
 a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url("../assets/platforms/facebook-simple-icons.svg"); background-size: 22px 22px; }
+/* home-skip:end */
 
 /* ---------- Cast pages (/for/<slug>/, /use-cases/<slug>/, /solutions/<slug>/)
    Shared layout (layouts/_partials/cast-page.html) reuses these classes.
@@ -4448,6 +4588,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
 /* Solution-only sections (solution-loop, solution-examples, solution-discovery):
    the flow is an ordered list, so reset its list styling and space the step
    numbers, example threads and paragraphs with the shared tokens. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .solution-loop-steps { list-style: none; padding: 0; margin: 0; }
 .solution-loop-steps .step-num { margin-bottom: var(--space-3); }
 .solution-examples .solution-thread { margin: 0 0 var(--space-3); }
@@ -4455,6 +4596,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
 .solution-examples > .body-lg + .grid,
 .solution-contrast > .body-lg + .grid { margin-top: var(--grid-gap); }
 .solution-discovery .body-lg + .body-lg { margin-top: var(--intro-gap); }
+/* home-skip:end */
 .role-art img,
 .role-card img {
   display: block;
@@ -4468,12 +4610,14 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    (0,1,1) otherwise wins and the label and headline spans run together on
    one line. The card-link margins space the children, so no gap on top of
    them. The home page's role cards (home-signal.css) keep block layout. */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .role-list a.role-card { display: flex; flex-direction: column; height: 100%; }
 /* The arrow chip's room (a.card-link > :first-child padding) would paint as a
    dark strip beside the art, since the image's background is near-black. The
    chip sits over the art's corner instead, as on the home page's role cards. */
 .role-list a.role-card > img:first-child { padding-right: 0; }
 .role-page .grid { list-style: none; padding: 0; }
+/* home-skip:end */
 
 /* ---------- Cookie notice (layouts/_partials/consent.html) ----------
   A small glass card centered at the bottom of the screen, full width less
@@ -4560,6 +4704,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
 }
 .tells-docs-card-link a:hover,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a):hover { text-decoration-thickness: 2px; }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-docs-card-link a {
   display: inline-flex;
   align-items: center;
@@ -4574,6 +4719,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   .tells-docs-card-link svg { transition: transform 160ms ease; }
   .tells-docs-card-link a:hover svg { transform: translateX(2px); }
 }
+/* home-skip:end */
 /* Home band (layouts/_partials/home/tells.html) and the callout
    (layouts/_partials/tells-callout.html). */
 .tells-panel {
@@ -4605,6 +4751,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   .tells-panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); padding: var(--space-12); }
   .tells-art { order: 0; }
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-callout { display: grid; gap: var(--grid-gap); align-items: center; border-radius: var(--radius-xl); }
 .tells-callout-art { max-width: 20rem; }
 .tells-callout-copy > * + * { margin-top: var(--intro-gap); }
@@ -4645,6 +4792,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   .tells-thanks p { flex: 1 1 auto; }
   .tells-thanks .button { flex: none; }
 }
+/* home-skip:end */
 
 /* Signal home: AI sections (layouts/_partials/home/ai-agents.html, ai-content.html). */
 .ai-agent-cards, .ai-content-offers { list-style: none; padding: 0; }
@@ -4693,6 +4841,7 @@ img[role="button"] { cursor: pointer; }
   overflow: auto;
   background: rgba(0, 0, 0, 0.85);
 }
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .modal-cont {
   position: relative;
   margin: auto;
@@ -4736,6 +4885,7 @@ img[role="button"] { cursor: pointer; }
   text-decoration: none;
   cursor: pointer;
 }
+/* home-skip:end */
 
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1247) */
 /* ---------- Docs page footer (last modified + edit link) ---------- */
@@ -4766,6 +4916,7 @@ img[role="button"] { cursor: pointer; }
 
 /* home-skip:end */
 /* ---------- Support page (/support/) ---------- */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .support-contact-grid {
   display: grid;
   gap: var(--grid-gap);
@@ -4872,6 +5023,28 @@ img[role="button"] { cursor: pointer; }
   transform: translateY(-75%) rotate(45deg);
   pointer-events: none;
 }
+/* home-skip:end */
+
+/* Demo page: the "write your own post" form. */
+.demo-form { display: grid; gap: var(--stack-gap); max-width: 44rem; }
+.demo-form-field { margin: 0; display: grid; gap: var(--space-2); }
+.demo-form-field label { color: var(--ink); font-weight: 500; }
+.demo-form textarea,
+.demo-form select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--glass-field);
+  color: var(--ink);
+  font: 500 15px/22px var(--font-sans);
+}
+.demo-form select { min-height: 48px; padding-right: var(--space-8); }
+.demo-form textarea { resize: vertical; }
+.demo-form textarea::placeholder { color: var(--ink-muted); }
+.demo-form textarea:focus-visible,
+.demo-form select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.demo-form-actions { margin: 0; }
 
 /* Pagefind Cmd/Ctrl+K search modal (#922, #942) */
 .pagefind-modal[hidden] { display: none; }
@@ -4983,6 +5156,7 @@ img[role="button"] { cursor: pointer; }
 }
 
 /* ---------- Docs page header & Copy as Markdown button ---------- */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .docs-page-header {
   display: flex;
   align-items: flex-start;
@@ -5027,7 +5201,7 @@ img[role="button"] { cursor: pointer; }
 }
 .docs-copy-md[data-state="copied"] {
   border-color: var(--teal);
-  color: var(--teal-text);
+  color: var(--link);
   background: color-mix(in srgb, var(--teal-bright) 12%, var(--surface-raised));
 }
 .docs-copy-md[data-state="copied"] .docs-copy-md-icon--copy {
@@ -5036,12 +5210,10 @@ img[role="button"] { cursor: pointer; }
 .docs-copy-md[data-state="copied"] .docs-copy-md-icon--check {
   display: inline-block;
 }
+/* home-skip:end */
 /* Clipboard failure messages need readable red text in both color schemes. */
 :root {
-  --copy-failure-text: color-mix(in srgb, var(--coral-shade) 90%, var(--ink));
-}
-@media (prefers-color-scheme: dark) {
-  :root { --copy-failure-text: color-mix(in srgb, var(--coral) 72%, var(--white)); }
+  --copy-failure-text: var(--danger-text);
 }
 .copy.is-copy-failed,
 .term-copy.is-copy-failed,
@@ -5056,6 +5228,7 @@ img[role="button"] { cursor: pointer; }
 }
 
 /* Platform-aware onboarding (/welcome/). */
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .onboarding-notice {
   padding: var(--space-3) var(--space-4);
   margin: 0 0 var(--space-4);
@@ -5088,6 +5261,7 @@ img[role="button"] { cursor: pointer; }
   font: 600 14.5px var(--font-sans);
   cursor: pointer;
 }
+/* home-skip:end */
 .onboarding-option:has(input:checked) {
   background: var(--surface);
   border-color: var(--teal-deep);
@@ -5114,4 +5288,21 @@ img[role="button"] { cursor: pointer; }
 .onboarding-switch + h2,
 .onboarding-notice + h2 {
   margin-top: var(--space-6);
+}
+
+/* ---------- Demo sample post cards (/demo/) ---------- */
+.demo-sample-platform {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.demo-sample-platform .logo-tile {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+.demo-sample-platform .logo-tile img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
