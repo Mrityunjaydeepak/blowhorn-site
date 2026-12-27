@@ -1,5 +1,5 @@
 Contact: mailto:security@blowhorn.ai
-Expires: 2027-06-27T11:03:39.663Z
+Expires: 2027-06-27T15:32:24.211Z
 Preferred-Languages: en
 Canonical: https://blowhorn.ai/.well-known/security.txt
 Policy: https://github.com/blowhorn-ai/blowhorn-site/blob/master/SECURITY.md
