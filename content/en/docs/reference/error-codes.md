@@ -62,3 +62,26 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1030](/docs/reference/error-codes/blowhorn-engine-1030/) | ErrForbidden | error | Your account doesn't have permission for this in the selected organization. |
 | [blowhorn-engine-1031](/docs/reference/error-codes/blowhorn-engine-1031/) | ErrStoreRateLimited | error | Your Blowhorn account is being rate limited. |
 | [blowhorn-engine-1032](/docs/reference/error-codes/blowhorn-engine-1032/) | ErrRunHistoryUntrusted | warning | The run history cannot be relied on, so no limit can be checked. |
+| [blowhorn-engine-1033](/docs/reference/error-codes/blowhorn-engine-1033/) | ErrNotMedia | error | This file isn't an image or video Blowhorn can post. |
+| [blowhorn-engine-1034](/docs/reference/error-codes/blowhorn-engine-1034/) | ErrMediaTooLarge | error | This file is too large to upload. |
+| [blowhorn-engine-1035](/docs/reference/error-codes/blowhorn-engine-1035/) | ErrMediaKindNotTaken | error | Your organization doesn't take this kind of file. |
+| [blowhorn-engine-1036](/docs/reference/error-codes/blowhorn-engine-1036/) | ErrMediaEmpty | error | This file is empty. |
+| [blowhorn-engine-1037](/docs/reference/error-codes/blowhorn-engine-1037/) | ErrLocalApiBrowserRefused | error | A web page asked the local API to act, and it refused. |
+| [blowhorn-engine-1038](/docs/reference/error-codes/blowhorn-engine-1038/) | ErrLocalApiHostRefused | error | The local API refused a request addressed to another host name. |
+| [blowhorn-engine-1039](/docs/reference/error-codes/blowhorn-engine-1039/) | ErrLocalApiUnauthorized | error | The local API did not accept the request's token. |
+| [blowhorn-engine-1040](/docs/reference/error-codes/blowhorn-engine-1040/) | ErrLocalApiBodyTooLarge | error | The request body is too large for the local API. |
+| [blowhorn-engine-1041](/docs/reference/error-codes/blowhorn-engine-1041/) | ErrLocalApiBodyTimeout | warning | The request body took too long to arrive. |
+| [blowhorn-engine-1042](/docs/reference/error-codes/blowhorn-engine-1042/) | ErrLocalApiBadContentLength | error | The request's Content-Length is not a number. |
+| [blowhorn-engine-1043](/docs/reference/error-codes/blowhorn-engine-1043/) | ErrLocalApiUnsupportedMediaType | error | The request's Content-Type is not application/json. |
+| [blowhorn-engine-1044](/docs/reference/error-codes/blowhorn-engine-1044/) | ErrLocalApiNotJson | error | The request body is not valid JSON. |
+| [blowhorn-engine-1045](/docs/reference/error-codes/blowhorn-engine-1045/) | ErrLocalApiRequestInvalid | error | The request does not match the operation's request schema. |
+| [blowhorn-engine-1046](/docs/reference/error-codes/blowhorn-engine-1046/) | ErrLocalApiArgumentRefused | error | The request names an argument the local API never passes on. |
+| [blowhorn-engine-1047](/docs/reference/error-codes/blowhorn-engine-1047/) | ErrLocalApiRateLimited | warning | The local API is answering too many requests. |
+| [blowhorn-engine-1048](/docs/reference/error-codes/blowhorn-engine-1048/) | ErrLocalApiBusy | warning | The local API is already running as many commands as it allows. |
+| [blowhorn-engine-1049](/docs/reference/error-codes/blowhorn-engine-1049/) | ErrLocalApiCommandFailed | error | The command behind the operation failed. |
+| [blowhorn-engine-1050](/docs/reference/error-codes/blowhorn-engine-1050/) | ErrLocalApiCommandTimeout | error | The command behind the operation ran too long. |
+| [blowhorn-engine-1051](/docs/reference/error-codes/blowhorn-engine-1051/) | ErrLocalApiCommandUnavailable | error | The local API could not run the blowhorn command. |
+| [blowhorn-engine-1052](/docs/reference/error-codes/blowhorn-engine-1052/) | ErrLocalApiAnswerMismatch | error | The command's answer does not match the operation's response schema. |
+| [blowhorn-engine-1053](/docs/reference/error-codes/blowhorn-engine-1053/) | ErrLocalApiNotFound | error | The local API serves no operation at this path. |
+| [blowhorn-engine-1054](/docs/reference/error-codes/blowhorn-engine-1054/) | ErrLocalApiMethodNotAllowed | error | The local API answers only POST. |
+| [blowhorn-engine-1055](/docs/reference/error-codes/blowhorn-engine-1055/) | ErrLocalApiInternal | error | The local API failed inside. |

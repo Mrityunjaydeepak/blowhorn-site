@@ -24,7 +24,7 @@ reads "Blowhorn's work shows here." The bar at the bottom is always there, in
 the same order: **Stop**, **Pause**, and **Take over**. With nothing running,
 **Stop** and **Pause** are disabled and the right-hand button reads **New
 activity**. Click it to start an activity for the page you are on; **Back**
-returns to **Standing by**. Below the run, **This Chrome profile** shows whether
+returns to **Standing by**. Below the run, **This Google Chrome profile** shows whether
 this profile is linked and ready, as the toolbar button did before (see
 [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/#check-it-from-the-toolbar)).
 

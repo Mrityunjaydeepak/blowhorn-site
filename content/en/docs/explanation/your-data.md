@@ -38,7 +38,7 @@ a computer cannot tell a lost run history from an empty one. The sign-in to your
 once fetched, is kept in your keychain for the offline grace.
 
 In your account: the content activities, the schedule, the
-profiles, the ledgers, the run history, and the analytics. Keeping them
+profiles and their snippets, the ledgers, the run history, and the analytics. Keeping them
 in one account is what lets you install Blowhorn on any number of computers,
 your own or your teammates', and run them as one. Every computer works from
 the same queue, and the computers coordinate through it, so the same post
@@ -67,8 +67,9 @@ reads cookies there only when the app asks, handing them to the Blowhorn
 app on your computer. It also reads the address of each tab, on your
 computer, to set its toolbar icon, hands the address of the tab you
 are on to the app when the side panel or New Order / New Activity offers what fits that
-page, and reads that page's title, selected text and image addresses when
-the side panel offers to save it as a draft;
+page, reads that page's title, selected text and image addresses when
+the side panel offers to save it as a draft, and reads a post's author and title
+when you use a snippet with placeholders on it;
 [Chrome extension permissions](/docs/reference/extension-permissions/)
 lists every read. Every action Blowhorn takes is executed on one of your computers,
 through your Chrome profile or a platform's API; your account keeps the
@@ -93,13 +94,21 @@ code are enough to diagnose with.
 
 ## Failure reports
 
-When the app or the engine hits a failure you can see - a tray
-warning, a popover or console outage line, a setup connection check
-that fails - it queues a failure report on your computer, once per
-failure cause per day, and, while **Send failure reports** is on, sends
-it to Blowhorn at once, in the background. Nothing is shown when it
+When Blowhorn hits a failure - a command that fails, a
+scheduled pass that cannot run, the background service that keeps
+exiting, a lost account connection, a crash - it queues a failure report on your
+computer and, while **Send failure reports** is on, sends it to Blowhorn
+at once, in the background, even when the app is closed. Only a failure
+that is a break, or that is blocked until you act (you are signed out, a
+setting is missing), is reported. A command Blowhorn refuses on purpose
+(a mistyped option, a run you cancelled, a limit, a pause or your plan)
+is not. A lost account connection is reported when it has a named cause,
+or after three skipped passes in a row. The first report of a failure
+each day goes at once; if it happens again that day, one total for the
+day follows after the day ends, sent by the next scheduled pass or
+failure report (the app need not be open). Nothing is shown when it
 leaves, and the failure you were looking at never waits on it.
-`blowhorn diagnostics show` prints the reports kept on your computer: the ones still queued and the ones already sent or set aside. A sent
+`blowhorn diagnostics show` prints the reports kept on your computer: the ones still queued and the ones already sent or set aside, with the time each was sent. A sent
 report is anonymous: it carries no account name, no email, and no post
 text.
 
@@ -164,12 +173,17 @@ improvement**. It is on until you turn it off, and it is kept in your
 account rather than on one computer, so every computer you use Blowhorn on
 follows it.
 
-Today this is a preference and nothing more: Blowhorn records your choice
-and checks it, but does not collect or send usage data yet. When sharing is
-on, Blowhorn may share anonymous usage data, such as which features run and
-how often, so we can see what to improve. It would never include what you
-post or send, your credentials or sign-in, platform account names, or the
-contents of any page Blowhorn drives. With the setting off, none is shared.
+When sharing is on, the app counts how often each help page or web link is
+opened from it, and sends those counts to Blowhorn about once a day. A count
+names the page - a Blowhorn help page, or just the site's host name for any
+other link - and the day, never the full address, a path, a query, a platform
+profile or post, or anything you post or send. Each batch also carries a
+random install ID, made on your computer only for this, so Blowhorn can tell
+how many computers opened a link rather than how many clicks there were. It
+is not derived from your account, your hardware or any other ID, and it is
+not made while sharing is off. With the setting off, nothing is counted,
+anything counted but not yet sent is deleted, and nothing is sent. Sign-in,
+update and system pages the app opens for itself are not counted.
 To change it, see
 [Turn anonymous usage data on or off](/docs/how-to/settings/share-usage-data/).
 

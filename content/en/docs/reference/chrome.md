@@ -232,7 +232,8 @@ How the run reaches Chrome once the mapping holds:
   scheduled `cdp` pass pays that interrupt once per profile too. That
   tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
   focus emulation, and a `cdp` run on a locked Mac clicks and types at
-  its usual pace.
+  its usual pace. If a control is hidden inside a scrollable panel,
+  Blowhorn lets Chrome bring it into view in that panel.
 - Launch (`persistent`): the run launches Blowhorn's own Chrome from
   the automation directory, in a normal window placed off to the side
   (2500,60), never minimized and never hidden, with the previous app
@@ -313,7 +314,7 @@ and given as `code` beside `error` in a `--json` answer:
 Codes 1011 to 1014 and 1018 come with the same sentence a terminal has always shown
 (it names the `blowhorn chrome` command that mends the mapping), and the
 desktop app shows its own words instead of that sentence: for 1011 to 1013
-and 1018, with a button (**Choose a Chrome profile**, **Use this Chrome profile**
+and 1018, with a button (**Choose a Google Chrome profile**, **Use this Google Chrome profile**
 or **Confirm**); for 1014, asking you to open Google Chrome once and try again.
 For 1004, 1005 and 1017 the app offers **Add the Blowhorn extension**, which opens the
 extension's Chrome Web Store page in that one Chrome profile (or turns it on there). It also
@@ -534,7 +535,7 @@ An open side panel changes by itself, with no click or reopen. When you
 sign in or out or switch organization, or when the Blowhorn app finishes
 setup or records which Blowhorn profile this Chrome profile is mapped to,
 the native host tells the extension within a few seconds and the panel's
-**This Chrome profile** section and the toolbar button follow. A mapping
+**This Google Chrome profile** section and the toolbar button follow. A mapping
 made only from the command line reaches the panel after the app next
 reads the mappings.
 

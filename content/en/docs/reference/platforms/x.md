@@ -21,7 +21,12 @@ next run can retry it with its media. A media download failure behaves
 the same way.
 Replies go through a post activity that targets the conversation. Amplifies
 by retweet or quote. Follows accounts with `blowhorn follow`. Analytics
-appends a follower and following trend activity per run.
+appends a follower and following trend activity per run. With
+`defaults.x_post_figures` on, it also reads the views, likes, replies,
+reposts, quotes and bookmarks of up to 20 posts Blowhorn sent, by opening
+each in your Chrome; X's developer guidelines name browser automation as
+grounds for permanent suspension, so it is off by default
+([how to turn it on](/docs/how-to/measure/analytics/#read-x-post-figures)).
 
 Follows: at most 400 per profile a day and 15 in any 15 minutes,
 counted from that profile's follow log on this computer. The 400 is X's

@@ -45,7 +45,7 @@ blowhorn media import
 blowhorn media import --content-item 3f2b1c4d-8a9e-4c6b-9d1e-2a3b4c5d6e7f --wait 300 --json
 ```
 
-Output: json with `--json`, text otherwise.
+Output: json lines with `--json`, text otherwise.
 
 ## blowhorn media quota
 

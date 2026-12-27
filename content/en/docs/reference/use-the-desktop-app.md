@@ -236,7 +236,7 @@ when the button you pressed goes away, such as deleting or approving a post.
 
 Settings and the tools work the same way. If Blowhorn cannot save a setting, a
 red line says "Not saved" directly under the option you changed, and the page
-header stays quiet. **Connect**, **Disconnect**, **Install Chrome extension**,
+header stays quiet. **Connect**, **Disconnect**, **Install Google Chrome extension**,
 **Recheck**, **Set up Blowhorn's desktop**, **Uninstall**, **Collect now**,
 **Discover** and **Create profile** answer under their own button, and a
 switch that cannot be saved says so under itself. "Changes saved" still appears
@@ -321,10 +321,24 @@ one-line summary, and you can press it to change it.
    A dropped photo or video needs no link. It uploads to your Google Drive
    through your Blowhorn account, one file at a time, and each file carries a
    status: **Waiting**, **Uploading**, **Ready** or **Failed**. A failed
-   file says why and offers **Try again**. **Deploy** and **Hold in reserve**
+   file says why under the files and offers **Try again**. A file that is not
+   an image or video Blowhorn can post, is a kind or a size your organization
+   does not take, or is empty, fails the same way on every try, so it offers
+   no **Try again**: remove it, then add another file. **Deploy** and **Hold in reserve**
    stay off until every file is **Ready**, and the footer says what is
-   missing. Files post in the order you dropped them. A platform that takes
-   one photo or video per post, such as Reddit, posts the first.
+   missing. Files post in the order you dropped them.
+
+   Blowhorn posts no uploaded file to some platforms yet, such as Slack and
+   Reddit. With a file landed and one of them picked, **Deploy** and **Hold in
+   reserve** stay off and the footer names the platform: remove each file, or
+   leave that platform out.
+
+   A post carries one photo or video on LinkedIn, X, Bluesky and YouTube, so
+   with one of them picked the Landing zone takes one file and says so before
+   you drop. If an order already has more files than that, for example
+   because you picked the platform after the files landed, **Deploy** and
+   **Hold in reserve** stay off and the footer names the platform: remove a
+   file to continue.
 
    To use a file already in Google Drive, choose **Pick from Drive** beside
    **Browse the field**. Blowhorn opens Google's file picker in your browser;
@@ -477,6 +491,18 @@ Click any item to open its details. Edits save as you make them.
   details. A Windows computer cannot run every kind
   of routine yet, so it leaves the ones it cannot run for another computer. The
   routine stays scheduled, its next time goes by and nothing has failed.
+- **A routine whose sign-in ends first** has a warning mark beside its
+  platform in the list. When Blowhorn knows when an account's sign-in ends and the
+  next run comes after that, the mark's tip and the top of the details name
+  the platform, the account and the date. Editing a routine's date (the
+  **When** row, or the routine editor) shows the same warning under the date
+  for the time you pick. Use **Sign in again** there to sign in again before
+  the run. New activity's **When to march** step shows the same warning for
+  the profiles and platforms you picked, so you can choose an earlier time or
+  sign in again once the activity is saved. The **Next** line on the on-duty
+  switch's tip warns the same way when the next run comes after a sign-in
+  ends. When Blowhorn does not know when a sign-in
+  ends, nothing is marked. That does not mean the sign-in is still good.
 
 Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.
@@ -493,11 +519,14 @@ Chrome profile, then one per platform, from LinkedIn to GitHub and then
 YouTube. Point at a dot to read its state. A YouTube account is its channel,
 which no check reads, so the YouTube dot says only whether a channel is set:
 **Channel set**, **Needs channel ID** when the saved address is a handle that
-runs refuse, or **Not set up**. Click a profile to open it. It has three tabs:
+runs refuse, or **Not set up**. Click a profile to open it. It has four tabs:
 
 - **Accounts:** each connected account. One that needs you reads **Reconnect**.
 - **Browser:** the Google Chrome profiles on this computer. Turn each one on or
-  off for Blowhorn, sign in to accounts, and set up YouTube. An account's last
+  off for Blowhorn, sign in to accounts, and set up YouTube: its channel
+  address, your own Google OAuth client (**Client ID** and **Client
+  secret**, saved when you leave each field and never shown back) and the
+  Data API consent that runs through it. An account's last
   check, such as **Session valid**, shows only on the Chrome profile Blowhorn
   uses for that account. Another Chrome profile names the one in use, such as
   **On in Work.** When the profile has several Chrome profiles and none is
@@ -517,6 +546,9 @@ runs refuse, or **Not set up**. Click a profile to open it. It has three tabs:
   different account than the profile's. In setup and in Profiles, an app password
   you paste must have "Allow access to your direct messages" turned on, or the
   check refuses it and says so, even one you used before.
+- **Snippets:** the ready-made comments this profile keeps for LinkedIn, Reddit
+  and Bluesky. Add, edit or delete them here, and use them from the side panel
+  in Chrome ([Save a comment you use often](/docs/how-to/publish/reply-to-a-post/#save-a-comment-you-use-often)).
 - **About:** the name, description and who the profile is for, and **Delete**.
 
 Profiles shows the profiles of the organization you are signed in to. When it
@@ -560,6 +592,12 @@ gap in the line, never a zero, and a figure that was not collected says "Not
 collected yet". The header's **?** says when each export was last imported.
 Engagement opens the rate by platform or by type. Three cards
 name the top post, the best time to post, and where the impressions landed.
+Point at the trend, a figure or a card and its tools appear at its top right;
+Tab reaches them too. **Chart** and **Table** swap the picture for its rows, and
+a column header sorts them. **Export** saves what you see as a PNG, or its rows
+as a CSV. **Open** shows the details behind it: the top posts, one day,
+followers, one time slot or one platform. Press Esc or select outside to close.
+
 **Posts** counts every post made in the period: each one Blowhorn sent, and
 each one a LinkedIn page's export lists that Blowhorn did not send. A post
 sent from several profiles counts once. **Top post** is the post with the most
@@ -616,6 +654,11 @@ fleet** and **Stop everything** sit beside its tabs.
   are kept) and **Blowhorn will never** (what Blowhorn will never do). The
   first two rows open a dialog whose title has an info button beside it; hover
   the title to see it, with what the section covers and a link to its docs page.
+  Beside a hold your rules caused, **Do it anyway** runs that one activity
+  once, now, and leaves your rules as they are; hover or focus the button to
+  read that. In these dialogs and in Limits, a setting's explanation is behind
+  its info button, and only state you need at a glance, such as a sign-in
+  problem, shows under its name.
 
 **Simple and Advanced.** Posture opens in Simple: the Everyone slider, the
 number of exceptions, a warm-up line while a profile warms up, and a link to the

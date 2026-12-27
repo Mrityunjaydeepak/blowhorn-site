@@ -129,7 +129,11 @@ they do:
 - **24 hours and 15 minutes before `Promote On`.** The background service checks
   again. A file that has since expired or been removed fails that item alone: the
   run record gets a failed `media check` line naming the activity and the code, and
-  the item stays in the queue. Each window is reported once.
+  the item stays in the queue. Each window is reported once. The desktop app, while
+  it is open and **needs you** notifications are on, also shows a notification that
+  names the activity and what is wrong with the file, for example "Activity 12 failed
+  its media check: a file has expired. Upload it again." Fix or replace the item's
+  file before `Promote On`.
 - **Retention.** The service extends the files of an item that has not posted yet
   before they lapse, to a day past `Promote On` or as far as your organization
   keeps a file, so a post scheduled months ahead still has its file. It reads each

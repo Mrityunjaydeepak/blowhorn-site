@@ -9,7 +9,7 @@ One section per platform.
 
 - LinkedIn, X, and Reddit sign in by hand in your Google Chrome.
 - Bluesky takes a handle and an app password.
-- GitHub takes a token.
+- GitHub connects with a one-time code, or takes a pasted token.
 - Hacker News takes a username and password, or a confirmed Chrome session.
 - Slack takes a captured session.
 - YouTube takes the channel's address and, for a real run and analytics,
@@ -50,8 +50,12 @@ when the profile records no account for the platform yet. To fix each:
 - **The signed-in page names no username.** Blowhorn asks the platform's own
   account endpoint (Reddit and LinkedIn) for it in the same session. If that
   gives no name either, the run stops as "account not confirmed" rather than
-  "wrong account"; a different user id or a different name still stops as a
-  wrong account. Run `blowhorn profile status --check-sessions` and try again.
+  "wrong account", and the stop message names the reads that came back empty
+  (for LinkedIn, a feed card that named no single member and an `/in/me/`
+  address that did not land on a member's page). If the two reads name
+  different accounts, the run also stops as "account not confirmed", since
+  neither read can be trusted over the other. Run
+  `blowhorn profile status --check-sessions` and try again.
 - **Nobody was signed in, and the sign-in did not take.** Sign in by hand in
   the profile's mapped Chrome profile (below), then run the activity again.
   When the platform answered the sign-in with a CAPTCHA, checkpoint or
@@ -72,6 +76,29 @@ refuses the upload and sends nothing. Set the credential to your channel's
 `youtube.com/channel/UC...` address and give the consent as the Google
 account that owns that channel.
 
+The profile's YouTube account records the channel too, and an upload is
+refused the same way when it records none ("records no YouTube account") or
+a different channel. A check asks the Data API which channel the consent is
+for and records it on the account when the account names none yet:
+
+```bash
+blowhorn profile status --profile ada --check-platform youtube
+```
+
+Or record the channel page yourself:
+
+```bash
+blowhorn profile accounts ada --page https://www.youtube.com/channel/UC...
+```
+
+A handle page (`https://www.youtube.com/@name`) is accepted as well. The
+channel a consent names is known by its ID, so an upload through a handle
+page is refused until a check records that handle's channel ID beside it.
+A check never replaces a channel the account already records: a different
+one is reported, and nothing is written. If the channel the check reports is
+the right one, for example a channel with no handle of its own, record its
+page with `--page https://www.youtube.com/channel/<channel ID>` as above.
+
 ## LinkedIn, X, Reddit
 
 Blowhorn never asks for these passwords. The account is your own sign-in,
@@ -80,7 +107,7 @@ in the Chrome profile your Blowhorn profile is mapped to.
 In the desktop app, open **Profiles**, open the profile, and go to its **Browser**
 tab. Pick the Google Chrome profile on the left and find LinkedIn on the right. Choose
 **Set up**: it says which Chrome profile to use ("Open the Work Chrome profile and
-sign in to LinkedIn there"). Choose **Open in Chrome** to open that Chrome profile on
+sign in to LinkedIn there"). Choose **Open in Google Chrome** to open that Chrome profile on
 LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of the
 list.
 
@@ -90,7 +117,7 @@ button opens the same steps for your own profile. Home offers it only once Blowh
 your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
 social account is what's missing; while your accounts can't be read, Home offers no button
 rather than guess. The set-up steps hold only that
-guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
+guidance and **Open in Google Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
 username and password is set up from Terminal only (below).
 
@@ -208,12 +235,62 @@ printf '%s\n' "$APP_PASSWORD" | blowhorn profile verify --platform bluesky --han
 
 ## GitHub
 
+### Connect with a one-time code
+
+Nothing to paste. In the desktop app, open the profile and press
+**Connect GitHub** on the GitHub row. From the command line:
+
+```bash
+blowhorn profile auth --platform github --profile ada
+```
+
+Blowhorn prints a short code and opens github.com/login/device. Enter the
+code there and approve Blowhorn. The command waits up to 15 minutes, then
+stores the access token and the login in the profile's GitHub credential.
+It asks for `user:follow` and `public_repo`. Add `--private-repos` to ask for
+private repositories too (`repo` replaces `public_repo`).
+
+GitHub's access tokens last 8 hours. A command that uses the token (follow,
+star, amplify, find, source, analytics and the squatter sweep) renews it itself, with no
+secret of yours, shortly before it runs out, for the profiles it acts on; a
+status read or another platform's run never does. The refresh lasts 6 months
+of use. If GitHub refuses a renewal (you removed the app's access, or the
+6 months passed), the run says so; connect again.
+
+A session check (the Profiles screen's timed check, or `blowhorn profile status --check-sessions`) never renews a token. For a profile connected with a code whose access token has lapsed but can still be renewed, it reports GitHub as connected and renewing when next used, without asking GitHub.
+
+Two computers can share one profile. Each renewal is written back only if the
+stored connection is still the one that computer read, and your Blowhorn
+account refuses the write otherwise. A computer that lost the race uses the
+newer token the other one stored, and never overwrites it. If GitHub refuses
+the second computer's refresh because the first one already used it, that run
+reads the stored token again too; it only stops, asking you to run it again or
+connect again, when no newer token is stored.
+
+To disconnect, press **Disconnect** in the app or run:
+
+```bash
+blowhorn profile auth --platform github --profile ada --revoke
+```
+
+That deletes the stored token here. GitHub keeps the app's authorization until
+you remove it at <https://github.com/settings/applications>.
+
+`--profile all` and `--all` are refused: one code connects one profile. Add
+`--dry-run` to see what would happen without asking GitHub for a code.
+
+### Paste a token instead
+
 Store a personal access token as the profile's `GH_TOKEN`. It lands in the
 profile's GitHub credential in your account:
 
 ```bash
 blowhorn profile set ada GH_TOKEN=<token>
 ```
+
+A token you paste is never renewed. On a profile you connected with a code,
+pasting a token replaces that connection: Blowhorn drops its refresh token and
+dates, so the pasted token stays in force.
 
 Then validate it without following or reacting to anything:
 
@@ -361,6 +438,12 @@ given to your own Google Cloud OAuth client: Blowhorn ships none.
    blowhorn profile set ada YT_OAUTH_CLIENT_ID=1234-abc.apps.googleusercontent.com YT_OAUTH_CLIENT_SECRET=GOCSPX-...
    ```
 
+   In the desktop app, type them into **Client ID** and **Client secret**
+   under **Google OAuth client**, on the YouTube row of the profile's
+   **Browser** tab. Each saves when you leave its field, and neither is
+   shown back: once both are stored the row reads **Stored in your Blowhorn
+   account**, and **Change client** opens the fields again.
+
    Or set `BLOWHORN_YOUTUBE_OAUTH_CLIENT_ID` and
    `BLOWHORN_YOUTUBE_OAUTH_CLIENT_SECRET` in the environment for the next
    step; the consent stores them in the credential either way, because a
@@ -381,9 +464,15 @@ given to your own Google Cloud OAuth client: Blowhorn ships none.
    the channel and allow access. Blowhorn waits up to five minutes for the
    answer on 127.0.0.1, then stores `YT_OAUTH_REFRESH_TOKEN` and
    `YT_OAUTH_SCOPES` in the profile's YouTube credential, with the client
-   from step 3 when it came from the environment. If you refuse, close the
-   page or let the five minutes pass, nothing is stored; run the command
-   again.
+   from step 3 when it came from the environment. The browser tab then says
+   **Consent given**. If the consent ran in Google Chrome with the Blowhorn
+   extension installed, the tab closes itself a moment later. Anywhere else
+   it stays open: close it, or choose **Return to Blowhorn** to bring the
+   app forward. If you refuse, close the page or let the five minutes pass,
+   nothing is stored; run the command again. A consent that was refused, or
+   that could not be kept, says so on the tab. If storing the consent in
+   your Blowhorn account failed, the tab says Blowhorn could not confirm
+   that it was stored: it may be held, so run the command again.
 
    If your Blowhorn account does not accept YouTube connections yet,
    the summary says so and nothing is stored, and running the command again
@@ -396,8 +485,15 @@ given to your own Google Cloud OAuth client: Blowhorn ships none.
 
 In the desktop app, the same consent is **Give consent** under **Data API
 consent** on the YouTube row of the profile's **Browser** tab. It runs the
-command above, so Google's page opens in your default browser the same way,
-and the row says what Google granted or why nothing was stored. Once a
+command above, so Google's page opens in your default browser the same way.
+Once the consent is kept, the app comes forward by itself, as it does after
+you sign in to Blowhorn, and the row says what Google granted; when nothing
+was stored, the row says why. When the
+profile has no OAuth client, the row says so and Google's page does not
+open: add the client ID and secret from step 3 on the same row, then choose
+**Give consent** again. The client fields show only while no consent is
+given, because a consent refreshes only with the client that issued it; to
+change the client later, take the consent back first. Once a
 consent is given, **Give again** runs the same consent and replaces the one
 stored, for example to grant the access Google left out; it deletes nothing.
 
