@@ -20,7 +20,8 @@ one confirmation email, for exactly two cases:
 Every other waitlist topic sends nothing. It sends only for a new row or a
 re-subscribe (a row that had been unsubscribed); a repeat submit for an
 active row sends nothing, so repeated submissions cannot mail-bomb an
-address. The checks that come first are unchanged: body size, the honeypot
+address. Two identical new signups that arrive together both succeed, store
+one row and send one email. The checks that come first are unchanged: body size, the honeypot
 (a filled `website` field sends nothing), validation and the per-IP rate
 limit. There is no Turnstile in this Worker today.
 
