@@ -34,6 +34,7 @@ The limits Blowhorn knows for Slack.
 
 
 - **[Publish a post](#action-post)**: Sends a message as you to a channel or to a person, as #channel, @user, a channel ID, or a channel link, or replies in a thread when you give it the link to the message. Shows a preview until you confirm. Limits: One profile sends per run. A target Blowhorn can't read is refused, never sent somewhere else.
+- **[Comment or reply](#action-comment)**: Replies in a thread when you give it the link to the message. Shows a preview until you confirm. Limits: One profile sends per run. A target Blowhorn can't read is refused, never sent somewhere else.
 - **[React to a message](#action-react)**: Adds an emoji reaction to a message. A reaction already there is left as-is. Take it back with --remove.
 
 
@@ -52,6 +53,32 @@ another site that only mentions `slack.com` is not a Slack link.
 One profile sends a `post` run, named with `--profile`; the profile from
 the defaults file does not count as named. `blowhorn slack send` can send
 as several profiles (`--profile work,personal`); see the [CLI reference](/docs/reference/cli/).
+
+## Reactions and replies
+
+`blowhorn analytics --platform slack` reads the reactions and replies of the messages Blowhorn
+sent from a profile, with the workspace's **app token** through the official Web API:
+`reactions.get` for the reactions and `conversations.replies` for the thread's `reply_count`.
+It never uses the captured browser session that `slack send` can use, so a profile that
+has only that session shows no figures and the run says an app token is needed
+(`SLACK_BOT_TOKEN` or `SLACK_USER_TOKEN`).
+
+| Needs | For |
+|---|---|
+| `reactions:read` | `reactions.get`, the reactions on a message (shown as Reactions) |
+| `channels:history` | `conversations.replies`, the replies in its thread (`groups:history`, `mpim:history` or `im:history` in other kinds of conversation) |
+
+A token without one of them shows no figures for that workspace; the summary's Status names the
+permission Slack says is missing. A message in a channel the app has not joined, and a message
+since deleted, are skipped and counted, not read as zero. Each message is read once a day,
+keyed `slack:message:<team id>:<channel>:<ts>` in your Blowhorn account; a thread reply gets
+its reactions only.
+
+Slack may allow some apps one `conversations.replies` call a minute: Blowhorn waits out Slack's
+`Retry-After` for up to three minutes a run, then stops, and the messages not yet read go first
+on the next run. Slack has no followers, so Followers reads "not offered", and a channel's
+member count is never recorded as one. `blowhorn analytics daily` works each day's change from
+two readings of a message and marks it derived.
 
 ## From the command line
 

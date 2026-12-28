@@ -156,7 +156,7 @@
 - [blowhorn accept](https://blowhorn.ai/docs/reference/cli/accept/index.md): Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each.
 - [Amplify an issue or pull request on GitHub](https://blowhorn.ai/docs/how-to/publish/amplify-on-github/index.md): React to GitHub issues and pull requests from every profile.
 - [blowhorn-desktop-1000](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1000/index.md): Reading which computers are paused took too long. Error blowhorn-desktop-1000 (ErrDutyReadTimedOut): causes and remediations.
-- [blowhorn analytics](https://blowhorn.ai/docs/reference/cli/analytics/index.md): blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts.
+- [blowhorn analytics](https://blowhorn.ai/docs/reference/cli/analytics/index.md): blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.
 - [blowhorn approvals](https://blowhorn.ai/docs/reference/cli/approvals/index.md): blowhorn approvals: approve, deny, list.
 - [blowhorn auth](https://blowhorn.ai/docs/reference/cli/auth/index.md): blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, signup, status, switch-organization.
 - [blowhorn chrome](https://blowhorn.ai/docs/reference/cli/chrome/index.md): blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap.
@@ -178,44 +178,47 @@
 - [blowhorn github](https://blowhorn.ai/docs/reference/cli/github/index.md): blowhorn github: squatters.
 - [Send a Slack message](https://blowhorn.ai/docs/how-to/publish/send-a-slack-message/index.md): Queue Slack activities or send one message typed on the command line.
 - [blowhorn invite](https://blowhorn.ai/docs/reference/cli/invite/index.md): Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco...
+- [blowhorn media](https://blowhorn.ai/docs/reference/cli/media/index.md): blowhorn media: import, quota, upload.
 - [blowhorn mentions](https://blowhorn.ai/docs/reference/cli/mentions/index.md): blowhorn mentions: get, set.
-- [blowhorn org](https://blowhorn.ai/docs/reference/cli/org/index.md): blowhorn org: members.
 - [Follow accounts](https://blowhorn.ai/docs/how-to/grow/follow-on-github/index.md): Follow accounts on X, Bluesky, and GitHub, and unfollow on Bluesky.
+- [blowhorn org](https://blowhorn.ai/docs/reference/cli/org/index.md): blowhorn org: members.
 - [blowhorn platforms](https://blowhorn.ai/docs/reference/cli/platforms/index.md): blowhorn platforms: capabilities.
 - [blowhorn post](https://blowhorn.ai/docs/reference/cli/post/index.md): Publish pending posts or amplify existing content across supported platforms.
-- [blowhorn profile](https://blowhorn.ai/docs/reference/cli/profile/index.md): blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify.
 - [Star repositories on GitHub](https://blowhorn.ai/docs/how-to/grow/star-on-github/index.md): Star GitHub repositories from every selected profile, over the REST API.
+- [blowhorn profile](https://blowhorn.ai/docs/reference/cli/profile/index.md): blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify.
 - [blowhorn report](https://blowhorn.ai/docs/reference/cli/report/index.md): Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).
-- [blowhorn risk](https://blowhorn.ai/docs/reference/cli/risk/index.md): blowhorn risk: grid, set, show.
 - [Find conversations on Bluesky](https://blowhorn.ai/docs/how-to/grow/find-on-bluesky/index.md): Search Bluesky posts by query, date, author, and other filters.
-- [blowhorn schedule](https://blowhorn.ai/docs/reference/cli/schedule/index.md): blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.
+- [blowhorn risk](https://blowhorn.ai/docs/reference/cli/risk/index.md): blowhorn risk: grid, set, show.
 - [Build a GitHub audience](https://blowhorn.ai/docs/how-to/grow/build-a-github-audience/index.md): List a repository's stargazers, contributors, or watchers into your account.
-- [blowhorn service](https://blowhorn.ai/docs/reference/cli/service/index.md): blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.
+- [blowhorn schedule](https://blowhorn.ai/docs/reference/cli/schedule/index.md): blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, start, status, tick, trigger-now, validate, why.
 - [Find issues and pull requests on GitHub](https://blowhorn.ai/docs/how-to/grow/find-on-github/index.md): Search GitHub issues and pull requests by query, repository, type, and state.
-- [blowhorn setup](https://blowhorn.ai/docs/reference/cli/setup/index.md): Set up Blowhorn on this computer, safely and repeatably.
+- [blowhorn service](https://blowhorn.ai/docs/reference/cli/service/index.md): blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.
 - [Find posts on Reddit](https://blowhorn.ai/docs/how-to/grow/find-on-reddit/index.md): Search Reddit by keywords in your own signed-in Google Chrome, narrow by subreddit and time, and know what a stop means.
+- [blowhorn setup](https://blowhorn.ai/docs/reference/cli/setup/index.md): Set up Blowhorn on this computer, safely and repeatably.
 - [blowhorn slack](https://blowhorn.ai/docs/reference/cli/slack/index.md): blowhorn slack: delete, edit, profiles, react, send, whoami.
-- [blowhorn source](https://blowhorn.ai/docs/reference/cli/source/index.md): GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.
 - [Watch keywords](https://blowhorn.ai/docs/how-to/grow/watch-keywords/index.md): Keep searching Bluesky, GitHub and Reddit for your keywords, see only what is new each time, and mark what you have dealt with.
 - [Accept incoming invitations](https://blowhorn.ai/docs/how-to/grow/accept-invitations/index.md): Answer received LinkedIn invitations; flagged ones are skipped.
-- [blowhorn star](https://blowhorn.ai/docs/reference/cli/star/index.md): Star GitHub repositories.
+- [blowhorn snippets](https://blowhorn.ai/docs/reference/cli/snippets/index.md): blowhorn snippets: delete, list, save.
 - [Invite connections to follow a LinkedIn Page](https://blowhorn.ai/docs/how-to/grow/invite-to-a-linkedin-page/index.md): Invite your LinkedIn connections to follow a Page you manage, with a preview first and a bound on how many.
-- [blowhorn stop](https://blowhorn.ai/docs/reference/cli/stop/index.md): Stop everything, right now: on this machine, or on every machine sharing the store with `--all`.
+- [blowhorn source](https://blowhorn.ai/docs/reference/cli/source/index.md): GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.
 - [Send LinkedIn connection requests](https://blowhorn.ai/docs/how-to/grow/connect-on-linkedin/index.md): Send personal LinkedIn connection requests to the people on your roster, a small careful run at a time.
+- [blowhorn star](https://blowhorn.ai/docs/reference/cli/star/index.md): Star GitHub repositories.
+- [blowhorn stop](https://blowhorn.ai/docs/reference/cli/stop/index.md): Stop everything, right now: on this machine, or on every machine sharing the store with `--all`.
 - [blowhorn storage](https://blowhorn.ai/docs/reference/cli/storage/index.md): blowhorn storage: connect, disconnect, list, rename.
 - [blowhorn store](https://blowhorn.ai/docs/reference/cli/store/index.md): Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.
-- [blowhorn unfollow](https://blowhorn.ai/docs/reference/cli/unfollow/index.md): Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API.
 - [Sweep stalled GitHub assignments](https://blowhorn.ai/docs/how-to/grow/squatter-sweep/index.md): Find assigned-but-stalled issues, nudge the assignee, warn them, and release the assignment on a fixed grace-period progression.
+- [blowhorn unfollow](https://blowhorn.ai/docs/reference/cli/unfollow/index.md): Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API.
 - [blowhorn uninstall](https://blowhorn.ai/docs/reference/cli/uninstall/index.md): Remove Blowhorn from this machine.
 - [blowhorn upgrade](https://blowhorn.ai/docs/reference/cli/upgrade/index.md): Carry this Mac's local data from an earlier home into this one.
+- [blowhorn usage](https://blowhorn.ai/docs/reference/cli/usage/index.md): blowhorn usage: record.
 - [blowhorn watch](https://blowhorn.ai/docs/reference/cli/watch/index.md): Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new.
-- [blowhorn withdraw](https://blowhorn.ai/docs/reference/cli/withdraw/index.md): Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations.
 - [Withdraw stale invitations](https://blowhorn.ai/docs/how-to/grow/withdraw-invitations/index.md): Preview and withdraw old sent invitations to reclaim headroom.
+- [blowhorn withdraw](https://blowhorn.ai/docs/reference/cli/withdraw/index.md): Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations.
 - [Schedule a job](https://blowhorn.ai/docs/how-to/schedule/schedule-a-job/index.md): Run posts and other commands on a schedule, from Activity › Routines or the command line.
 - [Pause and resume posting](https://blowhorn.ai/docs/how-to/schedule/pause/index.md): Stop every scheduled claim on one computer, every computer, or one activity, then resume.
 - [Find out why a job did not run](https://blowhorn.ai/docs/how-to/schedule/why-not-run/index.md): Ask Blowhorn why one scheduled activity ran or not, in one read-only command.
 - [Keep posting when the app is closed](https://blowhorn.ai/docs/how-to/schedule/background-service/index.md): Run scheduled passes from the background service, and quit cleanly.
-- [Collect and read your analytics](https://blowhorn.ai/docs/how-to/measure/analytics/index.md): Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity's result and the HTML report.
+- [Collect and read your analytics](https://blowhorn.ai/docs/how-to/measure/analytics/index.md): Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers and Slack reactions and replies, read the history, one activity's result and the HTML report.
 - [Review what ran](https://blowhorn.ai/docs/how-to/measure/review-runs/index.md): Read the runs ledger: what each computer did, what failed, and what was a preview.
 - [Change your defaults](https://blowhorn.ai/docs/how-to/settings/defaults/index.md): Set pace, excluded profiles, dry-run default, notifications and logs, in the app or the config file.
 - [Change how the app looks](https://blowhorn.ai/docs/how-to/settings/appearance/index.md): Pick the app's theme, make the side rail and the + button solid or tinted glass, choose whether the desktop shows through, and see how times follow your Mac's clock.
@@ -294,6 +297,15 @@
 - [blowhorn-desktop-1009](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1009/index.md): Blowhorn's background service runs from another copy of Blowhorn. Error blowhorn-desktop-1009 (ErrServiceFromOtherCopy): causes and remediations.
 - [blowhorn-desktop-1010](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1010/index.md): Blowhorn's background service is running but has not started a pass lately. Error blowhorn-desktop-1010 (ErrServiceStalled): causes and remediations.
 - [blowhorn-desktop-1011](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1011/index.md): Blowhorn could not read the background service's status. Error blowhorn-desktop-1011 (ErrServiceStatusUnreadable): causes and remediations.
+- [blowhorn-desktop-1012](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1012/index.md): Blowhorn's engine did not start. Error blowhorn-desktop-1012 (ErrEngineNotStarted): causes and remediations.
+- [blowhorn-desktop-1013](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1013/index.md): Blowhorn's engine took too long and was stopped. Error blowhorn-desktop-1013 (ErrEngineTimedOut): causes and remediations.
+- [blowhorn-desktop-1014](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1014/index.md): Blowhorn could not read its engine's answer. Error blowhorn-desktop-1014 (ErrEngineAnswerUnreadable): causes and remediations.
+- [blowhorn-desktop-1015](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1015/index.md): Blowhorn's app met an unexpected error. Error blowhorn-desktop-1015 (ErrAppCrashed): causes and remediations.
+- [blowhorn-desktop-1016](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1016/index.md): A Blowhorn window crashed, hung or did not load. Error blowhorn-desktop-1016 (ErrWindowFailed): causes and remediations.
+- [blowhorn-desktop-1017](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1017/index.md): Blowhorn could not check for or install an update. Error blowhorn-desktop-1017 (ErrUpdateFailed): causes and remediations.
+- [blowhorn-desktop-1018](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1018/index.md): Blowhorn could not finish signing in. Error blowhorn-desktop-1018 (ErrSignInFailed): causes and remediations.
+- [blowhorn-desktop-1019](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1019/index.md): Blowhorn finished setup but could not save that it did. Error blowhorn-desktop-1019 (ErrSetupNotSaved): causes and remediations.
+- [blowhorn-desktop-1020](https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1020/index.md): Blowhorn's engine is not ready. Error blowhorn-desktop-1020 (ErrEngineNotReady): causes and remediations.
 - [blowhorn-engine-1000](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1000/index.md): Google Chrome is installed but not running. Error blowhorn-engine-1000 (ErrChromeNotRunning): causes and remediations.
 - [blowhorn-engine-1001](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1001/index.md): Google Chrome is not installed on this computer. Error blowhorn-engine-1001 (ErrChromeNotInstalled): causes and remediations.
 - [blowhorn-engine-1002](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1002/index.md): Google Chrome could not be opened for the run. Error blowhorn-engine-1002 (ErrChromeLaunchFailed): causes and remediations.
@@ -327,6 +339,29 @@
 - [blowhorn-engine-1030](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1030/index.md): Your account doesn't have permission for this in the selected organization. Error blowhorn-engine-1030 (ErrForbidden): causes and remediations.
 - [blowhorn-engine-1031](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1031/index.md): Your Blowhorn account is being rate limited. Error blowhorn-engine-1031 (ErrStoreRateLimited): causes and remediations.
 - [blowhorn-engine-1032](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1032/index.md): The run history cannot be relied on, so no limit can be checked. Error blowhorn-engine-1032 (ErrRunHistoryUntrusted): causes and remediations.
+- [blowhorn-engine-1033](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1033/index.md): This file isn't an image or video Blowhorn can post. Error blowhorn-engine-1033 (ErrNotMedia): causes and remediations.
+- [blowhorn-engine-1034](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1034/index.md): This file is too large to upload. Error blowhorn-engine-1034 (ErrMediaTooLarge): causes and remediations.
+- [blowhorn-engine-1035](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1035/index.md): Your organization doesn't take this kind of file. Error blowhorn-engine-1035 (ErrMediaKindNotTaken): causes and remediations.
+- [blowhorn-engine-1036](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1036/index.md): This file is empty. Error blowhorn-engine-1036 (ErrMediaEmpty): causes and remediations.
+- [blowhorn-engine-1037](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1037/index.md): A web page asked the local API to act, and it refused. Error blowhorn-engine-1037 (ErrLocalApiBrowserRefused): causes and remediations.
+- [blowhorn-engine-1038](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1038/index.md): The local API refused a request addressed to another host name. Error blowhorn-engine-1038 (ErrLocalApiHostRefused): causes and remediations.
+- [blowhorn-engine-1039](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1039/index.md): The local API did not accept the request's token. Error blowhorn-engine-1039 (ErrLocalApiUnauthorized): causes and remediations.
+- [blowhorn-engine-1040](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1040/index.md): The request body is too large for the local API. Error blowhorn-engine-1040 (ErrLocalApiBodyTooLarge): causes and remediations.
+- [blowhorn-engine-1041](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1041/index.md): The request body took too long to arrive. Error blowhorn-engine-1041 (ErrLocalApiBodyTimeout): causes and remediations.
+- [blowhorn-engine-1042](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1042/index.md): The request's Content-Length is not a number. Error blowhorn-engine-1042 (ErrLocalApiBadContentLength): causes and remediations.
+- [blowhorn-engine-1043](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1043/index.md): The request's Content-Type is not application/json. Error blowhorn-engine-1043 (ErrLocalApiUnsupportedMediaType): causes and remediations.
+- [blowhorn-engine-1044](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1044/index.md): The request body is not valid JSON. Error blowhorn-engine-1044 (ErrLocalApiNotJson): causes and remediations.
+- [blowhorn-engine-1045](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1045/index.md): The request does not match the operation's request schema. Error blowhorn-engine-1045 (ErrLocalApiRequestInvalid): causes and remediations.
+- [blowhorn-engine-1046](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1046/index.md): The request names an argument the local API never passes on. Error blowhorn-engine-1046 (ErrLocalApiArgumentRefused): causes and remediations.
+- [blowhorn-engine-1047](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1047/index.md): The local API is answering too many requests. Error blowhorn-engine-1047 (ErrLocalApiRateLimited): causes and remediations.
+- [blowhorn-engine-1048](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1048/index.md): The local API is already running as many commands as it allows. Error blowhorn-engine-1048 (ErrLocalApiBusy): causes and remediations.
+- [blowhorn-engine-1049](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1049/index.md): The command behind the operation failed. Error blowhorn-engine-1049 (ErrLocalApiCommandFailed): causes and remediations.
+- [blowhorn-engine-1050](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1050/index.md): The command behind the operation ran too long. Error blowhorn-engine-1050 (ErrLocalApiCommandTimeout): causes and remediations.
+- [blowhorn-engine-1051](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1051/index.md): The local API could not run the blowhorn command. Error blowhorn-engine-1051 (ErrLocalApiCommandUnavailable): causes and remediations.
+- [blowhorn-engine-1052](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1052/index.md): The command's answer does not match the operation's response schema. Error blowhorn-engine-1052 (ErrLocalApiAnswerMismatch): causes and remediations.
+- [blowhorn-engine-1053](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1053/index.md): The local API serves no operation at this path. Error blowhorn-engine-1053 (ErrLocalApiNotFound): causes and remediations.
+- [blowhorn-engine-1054](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1054/index.md): The local API answers only POST. Error blowhorn-engine-1054 (ErrLocalApiMethodNotAllowed): causes and remediations.
+- [blowhorn-engine-1055](https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1055/index.md): The local API failed inside. Error blowhorn-engine-1055 (ErrLocalApiInternal): causes and remediations.
 
 ## Open Blowhorn
 - [Open Blowhorn](https://blowhorn.ai/open/index.md): Opens the Blowhorn desktop app.

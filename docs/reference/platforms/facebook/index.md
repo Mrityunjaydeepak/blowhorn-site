@@ -9,7 +9,7 @@
 Facebook is coming soon. Blowhorn does not run there yet, so what follows is what is planned.
 
 - **Planned reach:** Browser, through the extension.
-- **Planned:** publish a post.
+- **Planned:** publish a post, comment or reply, and amplify a post (repost, quote, like, upvote or react).
 
 <!-- END generated opening -->
 
@@ -30,6 +30,8 @@ The limits Blowhorn knows for Facebook.
 
 
 - **Publish a post** (coming soon): Planned: publishes a post.
+- **Comment or reply** (coming soon): Planned: comments on a post, or replies to a comment.
+- **Amplify a post (repost, quote, like, upvote or react)** (coming soon): Planned: shares a post, and likes or reacts to it.
 
 
 ## Related

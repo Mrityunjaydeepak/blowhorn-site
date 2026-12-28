@@ -214,7 +214,7 @@
       <div class="wrap"><header class="page-head">
           <p class="label">Integrations</p>
           <h1 id="integrations-title" class="display">Every platform on the map</h1>
-          <p class="body-lg muted"><span data-count-activities>39</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.</p>
+          <p class="body-lg muted"><span data-count-activities>41</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.</p>
           <p class="integrations-matrix-link"><a class="button button-secondary" href="/integrations/actions/" data-matrix-link>See every action on every platform</a></p>
         </header><section id="platform-views" class="section platforms-signal platform-views" aria-labelledby="platform-views-title" data-platforms>
         <div class="section-head">
@@ -346,7 +346,7 @@
         <div class="plat-panel" id="plat-panel-constellation" role="tabpanel" aria-labelledby="plat-tab-constellation" data-plat-panel="constellation">
           <div class="constellation" data-constellation>
             <p class="constellation-count">
-              <span class="constellation-num" data-count-activities>39</span>
+              <span class="constellation-num" data-count-activities>41</span>
               <span class="constellation-label">actions</span>
               <span class="caption muted">across more platforms than any screen can show</span>
             </p>
@@ -551,7 +551,7 @@
             <p class="muted">Posted as you through the platform&#39;s own API, from your own computer.</p>
           </div>
           <ul class="grid grid-3 section-body" data-card-deal="card-field card-plain card-stamp">
-            <li class="card integration-card card-field" data-action-card data-actions="post react" data-plat-id="slack">
+            <li class="card integration-card card-field" data-action-card data-actions="post comment react" data-plat-id="slack">
               <a class="integration-card-main" href="/docs/reference/platforms/slack/">
                 <span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Slack</h3>
@@ -559,6 +559,7 @@
               </a>
               <ul class="integration-actions">
                 <li><a href="/docs/reference/platforms/slack/#action-post">Publish a post</a></li>
+                <li><a href="/docs/reference/platforms/slack/#action-comment">Comment or reply</a></li>
                 <li><a href="/docs/reference/platforms/slack/#action-react">React to a message</a></li>
               </ul>
             </li>
@@ -599,7 +600,7 @@
             <p class="muted">GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.</p>
           </div>
           <ul class="grid grid-3 section-body" data-card-deal="card-field">
-            <li class="card integration-card card-field" data-action-card data-actions="amplify star follow find source squatters" data-plat-id="github">
+            <li class="card integration-card card-field" data-action-card data-actions="amplify star follow find source analytics squatters" data-plat-id="github">
               <a class="integration-card-main" href="/docs/reference/platforms/github/">
                 <span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">GitHub</h3>
@@ -611,6 +612,7 @@
                 <li><a href="/docs/reference/platforms/github/#action-follow">Follow accounts</a></li>
                 <li><a href="/docs/reference/platforms/github/#action-find">Find posts (find and watch)</a></li>
                 <li><a href="/docs/reference/platforms/github/#action-source">List a repository&#39;s audience</a></li>
+                <li><a href="/docs/reference/platforms/github/#action-analytics">Collect performance statistics</a></li>
                 <li><a href="/docs/reference/platforms/github/#action-squatters">Sweep stale issue assignees</a></li>
               </ul>
             </li>
@@ -719,7 +721,15 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-field" href="/docs/reference/platforms/bluesky/#action-comment">
+              <a class="card card-link card-field" href="/docs/reference/platforms/slack/#action-comment">
+                <span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">Slack</h3>
+                <p>Slack API</p>
+                <p class="caption muted">Comment or reply</p>
+              </a>
+            </li>
+            <li>
+              <a class="card card-link card-plain" href="/docs/reference/platforms/bluesky/#action-comment">
                 <span class="logo-tile"><img src="/assets/platforms/bluesky-butterfly-blue.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Bluesky</h3>
                 <p>Bluesky API</p>
@@ -727,7 +737,7 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-plain" href="/docs/reference/platforms/youtube/#action-comment">
+              <a class="card card-link card-stamp" href="/docs/reference/platforms/youtube/#action-comment">
                 <span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">YouTube</h3>
                 <p>YouTube API</p>
@@ -983,7 +993,15 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-dispatch" href="/docs/reference/platforms/youtube/#action-analytics">
+              <a class="card card-link card-dispatch" href="/docs/reference/platforms/github/#action-analytics">
+                <span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">GitHub</h3>
+                <p>GitHub API</p>
+                <p class="caption muted">Collect performance statistics</p>
+              </a>
+            </li>
+            <li>
+              <a class="card card-link card-field" href="/docs/reference/platforms/youtube/#action-analytics">
                 <span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">YouTube</h3>
                 <p>YouTube API</p>

@@ -471,9 +471,14 @@
                 <td class="muted">None</td>
               </tr>
               <tr class="agent-actions-first">
-                <th scope="rowgroup" rowspan="2" class="agent-actions-platform"><a href="/docs/reference/platforms/slack/"><span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span><span>Slack</span></a></th>
+                <th scope="rowgroup" rowspan="3" class="agent-actions-platform"><a href="/docs/reference/platforms/slack/"><span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span><span>Slack</span></a></th>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/slack/#action-post">Publish a post</a></td>
                 <td>Sends a message as you to a channel or to a person, as #channel, @user, a channel ID, or a channel link, or replies in a thread when you give it the link to the message. Shows a preview until you confirm.</td>
+                <td class="muted">One profile sends per run. A target Blowhorn can&#39;t read is refused, never sent somewhere else.</td>
+              </tr>
+              <tr>
+                <td class="agent-actions-name"><a href="/docs/reference/platforms/slack/#action-comment">Comment or reply</a></td>
+                <td>Replies in a thread when you give it the link to the message. Shows a preview until you confirm.</td>
                 <td class="muted">One profile sends per run. A target Blowhorn can&#39;t read is refused, never sent somewhere else.</td>
               </tr>
               <tr>
@@ -518,7 +523,7 @@
                 <td class="muted">Read-only.</td>
               </tr>
               <tr class="agent-actions-first">
-                <th scope="rowgroup" rowspan="6" class="agent-actions-platform"><a href="/docs/reference/platforms/github/"><span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span><span>GitHub</span></a></th>
+                <th scope="rowgroup" rowspan="7" class="agent-actions-platform"><a href="/docs/reference/platforms/github/"><span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span><span>GitHub</span></a></th>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/github/#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></td>
                 <td>Adds the five upbeat reactions (&#43;1, laugh, hooray, heart, rocket) to an issue or pull request from each of your profiles. Running it again adds none of them twice.</td>
                 <td class="muted">GitHub doesn&#39;t publish posts; it needs an issue or pull request link.</td>
@@ -544,6 +549,11 @@
                 <td class="muted">GitHub shows the stargazers and watchers lists only to a repository&#39;s admins and collaborators.</td>
               </tr>
               <tr>
+                <td class="agent-actions-name"><a href="/docs/reference/platforms/github/#action-analytics">Collect performance statistics</a></td>
+                <td>Reads your account&#39;s follower and following counts through the GitHub API with the profile&#39;s own token, one reading a day, and records them in your Blowhorn account.</td>
+                <td class="muted">Read-only. Stars, traffic and downloads are not read yet. A profile with no token is skipped under all.</td>
+              </tr>
+              <tr>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/github/#action-squatters">Sweep stale issue assignees</a></td>
                 <td>Finds issues whose assignee has gone quiet, posts a polite fixed-template nudge, and after a grace period with no reply releases the assignment so someone else can pick the issue up.</td>
                 <td class="muted">Never reassigns to another person and never closes an issue.</td>
@@ -567,7 +577,7 @@
               <tr>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/youtube/#action-analytics">Collect performance statistics</a></td>
                 <td>Reads your channel&#39;s and videos&#39; figures through the YouTube Analytics and Data APIs, with the profile&#39;s own OAuth consent.</td>
-                <td class="muted">Read-only. A profile without the consent is skipped. YouTube figures are kept for 30 days.</td>
+                <td class="muted">Read-only. A profile without the consent is skipped. YouTube figures are kept for up to two years while the consent holds, and the consent is checked every 30 days.</td>
               </tr>
             </tbody>
           </table>

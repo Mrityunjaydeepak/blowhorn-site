@@ -45,7 +45,7 @@ blowhorn storage connect gdrive --wait 300
 blowhorn storage connect gdrive --no-browser
 ```
 
-Output: json with `--json`, text otherwise.
+Output: json lines with `--json`, text otherwise.
 
 ## blowhorn storage disconnect
 
