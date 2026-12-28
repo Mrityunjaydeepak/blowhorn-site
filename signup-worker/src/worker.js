@@ -794,7 +794,6 @@ export function createHandler(db, options = {}) {
     // request with a real token is never limited.
     let token = '';
     let subscription = null;
-    let lookupFailed = false;
     let tooLarge = false;
     if (isUnsubscribeGet || isUnsubscribePost) {
       token = url.searchParams.get('token') || '';
@@ -807,7 +806,8 @@ export function createHandler(db, options = {}) {
         try {
           subscription = await db.getByToken(token);
         } catch {
-          lookupFailed = true;
+          // Answered before the limit: a failed lookup must not read as a 429.
+          return pageResponse(request, 500, 'Something went wrong', 'Something went wrong. Try again shortly.');
         }
       }
     }
@@ -839,9 +839,6 @@ export function createHandler(db, options = {}) {
           'Unsubscribe link incomplete',
           'This unsubscribe link is missing its key. Use the link from the email you got.',
         );
-      }
-      if (lookupFailed) {
-        return pageResponse(request, 500, 'Something went wrong', 'Something went wrong. Try again shortly.');
       }
       if (!subscription) {
         return pageResponse(
@@ -880,9 +877,6 @@ export function createHandler(db, options = {}) {
           'Unsubscribe link incomplete',
           'This unsubscribe link is missing its key. Use the link from the email you got.',
         );
-      }
-      if (lookupFailed) {
-        return pageResponse(request, 500, 'Something went wrong', 'Something went wrong. Try again shortly.');
       }
       if (!subscription) {
         return pageResponse(

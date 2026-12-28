@@ -274,6 +274,16 @@ test('unrecognized and missing tokens stay rate limited', async () => {
   }
 });
 
+test('a failed token lookup answers 500, not 429, even past the limit', async () => {
+  const db = fakeDb();
+  const handle = createHandler(db);
+  for (let i = 0; i < 31; i++) await handle(new Request(unsubscribeUrl('nope'), ONE_CLICK));
+  db.getByToken = async () => { throw new Error('D1 connection failure'); };
+  for (const init of [ONE_CLICK, { headers: ONE_CLICK.headers }]) {
+    assert.equal((await handle(new Request(unsubscribeUrl('token-0'), init))).status, 500);
+  }
+});
+
 test('unknown paths are 404 without touching the store', async () => {
   const db = fakeDb();
   const res = await createHandler(db)(new Request('https://api.blowhorn.ai/api/nope'));
